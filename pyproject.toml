@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=65.5.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-thesis-workspace"
+version = "4.0.0"
+description = "Antigravity-native, non-destructive hybrid Live-Word & anti-hallucination academic thesis workspace engine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "skimatt" }
+]
+keywords = [
+  "academic-writing",
+  "thesis-template",
+  "anti-hallucination",
+  "mcp",
+  "antigravity",
+  "python-docx",
+  "diagram-as-code"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Education",
+  "Topic :: Office/Business :: Office Suites"
+]
+dependencies = [
+  "python-docx>=1.1.0",
+  "PyYAML>=6.0",
+  "PyMuPDF>=1.24.0",
+  "Pillow>=10.0.0",
+  "matplotlib>=3.8.0",
+  "numpy>=1.26.0",
+  "pywin32>=306; sys_platform == 'win32'"
+]
+
+[project.urls]
+Homepage = "https://github.com/skimatt/ai-thesis-workspace"
+Repository = "https://github.com/skimatt/ai-thesis-workspace"
+Issues = "https://github.com/skimatt/ai-thesis-workspace/issues"

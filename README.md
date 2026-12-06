@@ -1,30 +1,144 @@
-# AI Thesis Workspace Template
-### Lingkungan Kerja Penulisan Skripsi Akademik Informatika Terkontrol & Anti-Halusinasi
+<div align="center">
 
-[![Academic Integrity](https://img.shields.io/badge/Academic%20Integrity-Permendikbudristek%2039%2F2021-0052cc.svg)](https://peraturan.go.id/id/permendikbudristek-no-39-tahun-2021)
-[![University Guidelines](https://img.shields.io/badge/Standard-Universitas%20Almuslim-008080.svg)](#)
-[![Python Version](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](#)
-[![Document Standard](https://img.shields.io/badge/Document-A4%20%7C%204--4--3--3%20cm-success.svg)](#)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)](#)
+# AI Thesis Workspace
+
+**Non-Destructive Hybrid Live-Word & Anti-Hallucination Academic Thesis Engine (v4.0)**
+
+*Mendampingi mahasiswa Informatika menyusun, menyunting secara live di Microsoft Word, mengaudit, dan memfinalisasi naskah skripsi yang sah (human-authored) tanpa fabrikasi data, tanpa sitasi palsu, dan tanpa menimpa editan manual maupun komentar dosen.*
+
+[![CI Tests](https://github.com/skimatt/ai-thesis-workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/skimatt/ai-thesis-workspace/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/Version-4.0.0-6e5494.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](pyproject.toml)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](AI_program/diagram_engine/package.json)
+[![MCP Ready](https://img.shields.io/badge/MCP-Word%20Live%20%7C%20Draw.io%20%7C%20Mendeley-ff6f00.svg)](MCP_TOOLKIT_GUIDE.md)
+[![Academic Integrity](https://img.shields.io/badge/Integrity-Permendikbudristek%2039%2F2021-0052cc.svg)](SOP/AI_AGENTS_WRITING_INTEGRITY_HUMAN_AUTHORED_SOP.md)
+
+[Instalasi Cepat](#-instalasi-cepat) · [Arsitektur](#%EF%B8%8F-arsitektur-hybrid-live-word) · [Galeri Output](#-galeri-pratinjau-diagram-auto-svg) · [Alur Kerja](#-alur-kerja-hybrid-4-tahap) · [Toolkit CLI](#-referensi-cli-toolkit) · [Lisensi](#-lisensi)
+
+</div>
 
 ---
 
-## 📌 Ringkasan
+## Mengapa AI Thesis Workspace?
 
-**AI Thesis Workspace Template** adalah repositori tata kelola dan lingkungan kerja komprehensif yang dirancang untuk mendampingi mahasiswa Program Studi Informatika dalam menyusun naskah skripsi akademik yang sah (*human-authored*).
-
-Workspace ini menerapkan sistem kontrol bertingkat untuk memastikan interaksi dengan AI Coding Assistant tetap disiplin, presisi, berakar pada fakta empiris, dan sepenuhnya aman dari fabrikasi data maupun sitasi fiktif.
+| Aspek | Prompt Chat Biasa | Compiler Satu-Arah (MD → DOCX) | **AI Thesis Workspace v4.0 (Hybrid)** |
+|---|---|---|---|
+| **Editan Manual & Komentar Dosen di Word** | Copy-paste manual berisiko merusak layout | ❌ Tertimpa habis saat kompilasi ulang | ✅ **Deteksi Diff + Tarik Komentar & Track Changes (`docx_sync.py` + `word-mcp-live`)** |
+| **Integritas Data & Sitasi** | Rawan halusinasi angka & referensi fiktif | ⚠️ Bergantung disiplin manual | ✅ **4 Pilar Anti-Halusinasi + *Single Source of Truth* + Quality Gate v3.0** |
+| **Tata Letak & Persamaan** | Format berantakan saat disalin ke Word | ✅ A4 (4-4-3-3), OMML, Open Table | ✅ **2-Pass Native TOC, OMML, Tabel 3 Garis `<= 14.0 cm`, & Restyle In-Place** |
+| **Diagram & Grafik Teknis** | Kode mentah / gambar warna-warni non-baku | ⚠️ Render terpisah | ✅ **Auto-SVG Monokrom (`ELK.js`/`Dagre`/`Graphviz`) + Grafik 300 DPI + Draw.io MCP** |
+| **Kontrol Rilis Akhir** | Tidak ada gerbang validasi | ⚠️ Ekspor manual tanpa blokir | ✅ **Hard Release Gate (`release_final.py`) menolak ekspor jika QA != `PASSED`** |
 
 ---
 
-## 🛡️ 4 Pilar Anti-Halusinasi (Core Governance)
+## ⚙️ Arsitektur Hybrid Live-Word
 
-Seluruh proses komputasi dan penulisan terikat pada 4 prinsip mutlak:
+```mermaid
+flowchart TB
+  CTX["CONTEXT_SKRIPSI.txt & config/*.yaml"] -->|"sync_context.py (2-arah)"| DRAFT["drafts/00..08 (*.md)"]
+  REF["REFERENSI/reference_registry.yaml"] -->|"sync_references.py"| DP["index.md, .bib, & 07_DAFTAR_PUSTAKA.md"]
+  MND["Mendeley MCP & Literature Skills"] --> REF
+  DIAG["render_academic_diagrams.py & render_charts.py"] -->|"SVG / 300 DPI PNG"| DRAFT
+  DRW["Draw.io MCP (@drawio/mcp)"] --> DIAG
+  DRAFT -->|"build_skripsi.py --bootstrap (Sekali)"| DOCX["workspace/skripsi_aktif.docx"]
+  DOCX <-->|"word-mcp-live (Track Changes + Undo)"| WORD["Microsoft Word Desktop"]
+  DOCX -->|"docx_sync.py diff / pull / snapshot"| DRAFT
+  DRAFT -->|"qa_audit.py v3.0"| GATE{"Quality Gate PASSED?"}
+  DOCX --> GATE
+  GATE -->|"Ya (release_final.py)"| OUT["OUTPUT/SKRIPSI_FINAL_*.docx & .pdf"]
+```
 
-1. **DO NOT INVENT** — Dilarang menciptakan fakta, teori, regulasi, atau klaim yang tidak berakar pada dokumen resmi.
-2. **NO SOURCE, NO CLAIM** — Tidak ada klaim ilmiah atau sitasi tanpa sumber nyata berstatus `VERIFIED` di katalog pustaka.
-3. **NO DATA, NO RESULT** — Dilarang mengarang responden, angka akurasi, matriks kebingungan (*confusion matrix*), atau hasil pengujian sebelum data riil diserahkan.
-4. **NO APPROVAL, NO STRUCTURAL CHANGE** — Judul, rumusan masalah, batasan, dan metodologi yang telah dikunci pembimbing tidak boleh dirombak tanpa instruksi eksplisit.
+---
+
+## ✨ 6 Keunggulan Utama
+
+1. **4 Pilar Anti-Halusinasi & *Single Source of Truth***
+   - **DO NOT INVENT**, **NO SOURCE NO CLAIM**, **NO DATA NO RESULT**, dan **NO APPROVAL NO STRUCTURAL CHANGE**.
+   - [sync_context.py](AI_program/scripts/sync_context.py) menjaga konsistensi dua arah antara [CONTEXT_SKRIPSI.txt](CONTEXT_SKRIPSI.txt) dan [config/thesis.yaml](config/thesis.yaml).
+   - [sync_references.py](AI_program/scripts/sync_references.py) menghasilkan [REFERENSI/index.md](REFERENSI/index.md), [bibliography.bib](REFERENSI/bibliography.bib), dan [07_DAFTAR_PUSTAKA.md](drafts/07_DAFTAR_PUSTAKA.md) (format Harvard alfabetis) khusus dari sumber berstatus `VERIFIED`/`USED`.
+2. **Sinkronisasi Word 2-Arah Non-Destruktif**
+   - [docx_sync.py](AI_program/scripts/docx_sync.py) membaca `workspace/skripsi_aktif.docx` secara aman meski file sedang terbuka di Word, mengekstrak **Komentar Dosen** (`word/comments.xml`), **Track Changes** (`<w:ins>`/`<w:del>`), serta melakukan *structural diff* terhadap snapshot terakhir dan *reverse sync* (`pull`) ke `drafts/*.md`.
+   - Terintegrasi dengan **`word-mcp-live`** agar AI menyunting titik spesifik secara *live* di Word dengan dukungan `Ctrl+Z` (*Per-Action Undo*).
+3. **Master Compiler Word 2-Pass Presisi**
+   - [build_skripsi.py](AI_program/scripts/build_skripsi.py) menegakkan kertas A4, margin `4-4-3-3 cm`, *Times New Roman* `12 pt` (judul BAB `14 pt Bold`), spasi `1.5`, 13 halaman awal baku, penomoran halaman Romawi–Arab dinamis, konversi `$$...$$` ke *native* Office Math (OMML), pemindaian nomor halaman PDF aktual (Pass 1 → Pass 2), dan **Proteksi Anti-Timpa**.
+4. **Auto-SVG Monochrome Diagram & 300 DPI Chart Engine**
+   - [render_academic_diagrams.py](AI_program/scripts/render_academic_diagrams.py) dan [render.mjs](AI_program/diagram_engine/render.mjs) memproduksi vektor `.svg` hitam-putih presisi untuk **Use Case** (`«subsystem»`), **Chen ERD**, **DFD Level 0 & Level 1**, **Activity Swimlane**, **Flowchart ANSI/ISO**, dan **Arsitektur Sistem** (`ELK.js`, `Dagre`, `@viz-js/viz` WASM, & D2).
+   - [render_charts.py](AI_program/scripts/render_charts.py) menghasilkan grafik hasil pengujian 300 DPI berarsir monokrom siap cetak, dan [table_styler.py](AI_program/scripts/table_styler.py) menata **Tabel Tiga Garis Terbuka** (`<= 14.0 cm`) termasuk fungsi `restyle_all_tables_in_docx()`.
+5. **5 Antigravity Workspace Skills & Optimasi `AGENTS.md`**
+   - Prosedur per-mode dimuat *on-demand* dari `.agents/skills/` sehingga [AGENTS.md](AGENTS.md) tetap ringkas (`< 23 KB`) dan 100% termuat tanpa terpotong.
+6. **Quality Gate v3.0 & Hard Release Gate**
+   - [qa_audit.py](AI_program/scripts/qa_audit.py) memeriksa seluruh placeholder `[...]`, sitasi Harvard kurung & naratif, larangan gaya IEEE `[1]`, *orphan bibliography* 2 arah, *anti-bullet* 4 tingkat, aset gambar, ketebalan minimal **80 halaman**, serta memperbarui [progress.json](AI_program/logs/progress.json).
+   - [release_final.py](AI_program/scripts/release_final.py) menolak ekspor ke `OUTPUT/` apabila audit belum `PASSED`.
+
+---
+
+## 🖼️ Galeri Pratinjau Diagram Auto-SVG
+
+Seluruh diagram di bawah ini dirender otomatis secara deterministik ke vektor `.svg` monokrom mengikuti galeri acuan di [ASSETS/DIAGRAM/STANDARD_EXAMPLES/](ASSETS/DIAGRAM/STANDARD_EXAMPLES/):
+
+| Use Case Diagram (`ELK.js`) | ERD Notasi Peter Chen (`Graphviz`) |
+| :---: | :---: |
+| <img src="ASSETS/DIAGRAM/GENERATED_TESTS/test_use_case.svg" alt="Use Case Diagram" width="380"/> | <img src="ASSETS/DIAGRAM/GENERATED_TESTS/test_chen_erd.svg" alt="Chen ERD" width="380"/> |
+| **DFD Konteks Level 0 (`Graphviz`)** | **Flowchart Algoritma (`Dagre`)** |
+| <img src="ASSETS/DIAGRAM/GENERATED_TESTS/test_dfd_konteks.svg" alt="DFD Konteks" width="380"/> | <img src="ASSETS/DIAGRAM/GENERATED_TESTS/test_flowchart_dagre.svg" alt="Flowchart Algoritma" width="380"/> |
+
+---
+
+## ⚡ Instalasi Cepat
+
+### Prasyarat
+- **Python 3.11+**
+- **Node.js 18+**
+- **Windows + Microsoft Word** *(wajib untuk konversi OMML/PDF via COM dan Live Word MCP; seluruh modul inti non-COM berjalan lintas-platform di Linux/macOS)*
+
+### 1. Clone & Pasang Dependensi
+```bash
+git clone https://github.com/skimatt/ai-thesis-workspace.git
+cd ai-thesis-workspace
+
+# Pasang dependensi Python
+pip install -r requirements.txt
+
+# Pasang dependensi Node.js Auto-SVG & @drawio/mcp
+npm --prefix AI_program/diagram_engine ci
+
+# Inisialisasi proyek & isi metadata awal secara interaktif
+python new_project.py --interactive
+```
+
+### 2. Integrasi MCP untuk Antigravity Desktop (Opsional namun Direkomendasikan)
+Pasang `word-mcp-live` secara terisolasi dengan `uv`, lalu daftarkan server `word`, `drawio`, dan `mendeley` mengikuti panduan lengkap di [MCP_TOOLKIT_GUIDE.md](MCP_TOOLKIT_GUIDE.md).
+
+---
+
+## 🔄 Alur Kerja Hybrid 4-Tahap
+
+1. **Tahap 1 — Kunci Konteks & Verifikasi Pustaka**
+   - Lengkapi parameter riset pada [CONTEXT_SKRIPSI.txt](CONTEXT_SKRIPSI.txt) dan jalankan `python AI_program/scripts/sync_context.py --sync`.
+   - Kumpulkan literatur asli (PDF/DOI) ke `REFERENSI/pdf/`, catat via `sync_references.py add`, lalu jalankan `sync_references.py sync`.
+   - Salin prompt sinkronisasi awal dari [Chatpertama.txt](Chatpertama.txt) ke sesi chat AI baru.
+2. **Tahap 2 — Penulisan Modular & Bootstrap Awal (Sekali Saja)**
+   - Susun draf per-subbab di `drafts/00_BAGIAN_AWAL.md` s.d. `08_DAFTAR_RIWAYAT_HIDUP.md` menggunakan prompt dari [CHEATSHEET_PROMPT.md](CHEATSHEET_PROMPT.md).
+   - Cetak `workspace/skripsi_aktif.docx` beserta *snapshot baseline*-nya satu kali:
+     ```bash
+     python AI_program/scripts/build_skripsi.py --bootstrap
+     ```
+3. **Tahap 3 — Kolaborasi Live di Microsoft Word (Non-Destruktif)**
+   - Setelah Anda atau Dosen Pembimbing menyunting/memberi komentar di Word, jalankan:
+     ```bash
+     python AI_program/scripts/docx_sync.py diff workspace/skripsi_aktif.docx
+     python AI_program/scripts/docx_sync.py pull workspace/skripsi_aktif.docx
+     ```
+   - Minta agent menyunting paragraf/tabel tertentu langsung lewat **Word Live MCP (`word_live_*`)** dengan *Track Changes* aktif, lalu simpan baseline baru via `docx_sync.py snapshot`.
+4. **Tahap 4 — Pre-Flight Quality Gate & Rilis Terkunci**
+   - Jalankan `python AI_program/scripts/qa_audit.py` hingga berstatus `PASSED`, lalu ekspor paket final via `python AI_program/scripts/release_final.py` ke `OUTPUT/SKRIPSI_FINAL_[NAMA]_[TAHUN].docx` & `.pdf`.
+
+---
+
+## 🏫 Dukungan Multi-Kampus (6 BAB vs 5 BAB)
+
+Secara default, workspace ini mengikuti standar **6 BAB FIKOM Universitas Almuslim** (`structure_type: "6_BAB_FIKOM"`). Untuk menyesuaikan ke kampus lain dengan struktur **5 BAB Nasional (APTIKOM)**, cukup ubah [config/chapters.yaml](config/chapters.yaml) (gabungkan Bab 4 menjadi *Hasil dan Pembahasan*, Bab 5 menjadi *Penutup*, set `enabled: false` pada Bab 6) serta sesuaikan margin/spasi pada [config/document.yaml](config/document.yaml).
 
 ---
 
@@ -32,147 +146,70 @@ Seluruh proses komputasi dan penulisan terikat pada 4 prinsip mutlak:
 
 ```text
 ai-thesis-workspace/
-├── new_project.py                              # Generator otomatis 1-klik untuk project mahasiswa/klien baru
-├── AGENTS.md                                   # Pusat kendali master governance, aturan 6-level, & Python Policy
-├── CONTEXT_SKRIPSI.txt                         # Berkas master data penelitian, metode, & status riset (Clean Template)
-├── konteks.txt                                 # Pointer resmi ke CONTEXT_SKRIPSI.txt
-├── CHEATSHEET_PROMPT.md                        # Repositori 30+ prompt siap pakai untuk 7 mode kerja & per-BAB
-├── Chatpertama.txt                             # Prompt inisiasi sinkronisasi saat membuka sesi chat baru
-├── MCP_TOOLKIT_GUIDE.md                        # Panduan integrasi Athenaeum MCP, draw.io MCP, Word MCP, & Toolkit
+├── AGENTS.md                       # Master Governance v4.0 (< 23 KB, termuat utuh)
+├── CONTEXT_SKRIPSI.txt             # Parameter riset terkunci (sinkron <-> config/thesis.yaml)
+├── konteks.txt                     # Pointer resmi ke CONTEXT_SKRIPSI.txt
+├── CHEATSHEET_PROMPT.md            # Katalog prompt siap pakai per mode & per BAB
+├── Chatpertama.txt / chatkedua.txt # Prompt inisiasi sesi & master execution prompt
+├── MCP_TOOLKIT_GUIDE.md            # Panduan konfigurasi MCP (word-mcp-live, @drawio/mcp, mendeley)
+├── new_project.py                  # Inisialisasi proyek 1-klik & cek kesiapan environment/MCP
+├── requirements.txt / pyproject.toml
+├── LICENSE / CITATION.cff / CHANGELOG.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md / SECURITY.md
 │
-├── config/                                     # Konfigurasi Deklaratif Proyek Skripsi (YAML Driven)
-│   ├── thesis.yaml                             # Metadata mahasiswa, judul, pembimbing, metodologi & pilar riset
-│   ├── document.yaml                           # Standar kertas (A4), margin (4-4-3-3), tipografi (TNR 12/14), spasi 1.5
-│   └── chapters.yaml                           # Toggle modular bab aktif (Mode 5-BAB vs 6-BAB otomatis)
-│
-├── workspace/                                  # Area Staging Mahasiswa & Artefak Ekspor
-│   ├── builds/                                 # Hasil kompilasi final skripsi_draft.docx & skripsi_draft.pdf
-│   ├── previews/                               # Pratinjau bab terisolasi & potongan naskah
-│   └── reports/                                # Laporan inspeksi otomatis (qa_audit_report.txt & .json)
-│
-├── drafts/                                     # Draf kerja naskah bertahap berbasis Markdown (Anti-Limit Token)
-│   ├── 00_BAGIAN_AWAL.md                       # Cover, Pengesahan, Pernyataan, Kata Pengantar, Abstrak ID & EN
-│   ├── 01_BAB_I.md                             # Pendahuluan, Latar Belakang, Rumusan, Batasan, Tujuan, Manfaat
-│   ├── 02_BAB_II.md                            # Tinjauan Pustaka, Matriks Penelitian Terdahulu, Landasan Teori
-│   ├── 03_BAB_III.md                           # Metodologi, Analisis Kebutuhan, Perancangan UML/ERD, Algoritma
-│   ├── 04_BAB_IV.md                            # Implementasi Antarmuka, Hasil Hitung Faktual, Pengujian Black Box/UAT
-│   ├── 05_BAB_V.md                             # Kesimpulan sinkron tujuan & Saran pengembangan
-│   ├── 06_BAB_VI.md                            # Bab Penutup Opsional (Jika mengaktifkan mode 6-BAB)
-│   ├── 07_DAFTAR_PUSTAKA.md                    # Daftar Pustaka Harvard alfabetis terverifikasi
-│   └── 08_DAFTAR_RIWAYAT_HIDUP.md              # Riwayat Hidup Penulis baku akademik
-│
-├── AI_program/                                 # Direktori kerja internal agent
-│   ├── README.md                               # Regulasi isolasi berkas kerja sementara
-│   ├── diagram_engine/                         # Node.js Auto-SVG Engine (React Flow + ELK.js/Dagre + Graphviz WASM + D2)
-│   │   ├── package.json                        # Dependensi elkjs, @dagrejs/dagre, @viz-js/viz, @xyflow/react
-│   │   └── render.mjs                          # Renderer otomatis .flow.json / .dot / .d2 -> Vektor SVG monokrom
-│   ├── scripts/                                # Core Engine Skrip Otomasi Dokumen & Visual
-│   │   ├── create_template_docx.py             # Generator template Word baku resmi Almuslim (Spasi 1.5)
-│   │   ├── build_skripsi.py                    # Master Compiler: 2-Pass Precision, Native TOC, Formula OMML, Auto-SVG
-│   │   ├── render_academic_diagrams.py         # Generator Use Case, Chen ERD, DFD 0/1, Swimlane, Flowchart, Arsitektur
-│   │   ├── render_charts.py                    # Grafik evaluasi & perangkingan monokrom berarsir (300 DPI)
-│   │   ├── sync_context.py                     # Sinkronisasi 2-arah CONTEXT_SKRIPSI.txt <-> config/thesis.yaml
-│   │   ├── sync_references.py                  # Single Source of Truth pustaka -> index.md, .bib, 07_DAFTAR_PUSTAKA.md
-│   │   ├── docx_sync.py                        # Deteksi diff manual Word, Comments, Track Changes, & pull -> MD
-│   │   ├── table_styler.py                     # Academic Open Table Builder (tiga garis monokrom) + restyle in-place
-│   │   ├── render_diagram.py                   # CLI Unified Auto-SVG Renderer & SVG->PNG 300 DPI Converter
-│   │   ├── qa_audit.py                         # Pre-Flight Quality Gate Inspector v3.0 (10 aspek QC + progress.json)
-│   │   └── release_final.py                    # Hard Gate rilis final ke OUTPUT/ hanya jika QA PASSED
-│   ├── working/                                # Draf kerja naskah yang sedang diedit
-│   │   ├── template_skripsi_almuslim.docx      # Master template Word baku (A4, 4-4-3-3 cm, Section Breaks)
-│   │   ├── skripsi_compiled_preview.docx       # Berkas Word hasil kompilasi build_skripsi.py
-│   │   └── skripsi_compiled_preview.pdf        # Berkas PDF hasil rendering Microsoft Word COM
-│   ├── logs/                                   # Riwayat pemeriksaan & state tracking
-│   │   └── progress.json                       # State machine pelacakan status penulisan per-subbab
-│   └── temp/                                   # Berkas cache & intermediate conversion
-│
-├── ASSETS/                                     # Material visual penunjang naskah
-│   ├── logo_umuslim.jpg                        # Logo resmi institusi untuk halaman judul
-│   ├── DIAGRAM/                                # Berkas sumber diagram (.flow.json, .dot, .d2) & hasil vektor (.svg)
-│   │   ├── SOP.md                              # Pedoman teknis diagram Auto-SVG monokromatik v4.0
-│   │   ├── STANDARD_EXAMPLES/                  # Gambar acuan resmi UML Use Case, Simbol Chen ERD, DFD Level 0
-│   │   └── GENERATED_TESTS/                    # Hasil render otomatis SVG (ELK.js, Dagre, Graphviz) siap pakai
-│   └── SCREENSHOOT/                            # Bukti tangkapan layar sistem riil dari mahasiswa
-│
-├── CONTOH_SKRIPSI/                             # Berkas pembanding format dan anatomi akademik
-│   └── Contoh_skripsi.docx                     # Contoh skripsi metode WP (Arza Ulfa S.)
-│
-├── OUTPUT/                                     # Direktori khusus dokumen final yang lolos Quality Gate
-│   └── README.md                               # Kriteria kelolosan dokumen siap cetak
-│
-├── REFERENSI/                                  # Repositori literatur ilmiah primer & sekunder
-│   ├── index.md                                # Master catalog pustaka terverifikasi (REF-001 dst.)
-│   ├── bibliography.bib                        # Format standar BibTeX untuk integrasi Mendeley/Zotero
-│   ├── reference_registry.yaml                 # Skema metadata pustaka terstruktur & DOI terverifikasi
-│   └── pdf/                                    # Taksonomi penyimpanan berkas PDF fisik referensi
-│       ├── belum_diverifikasi/                 # PDF baru yang menunggu audit verifikasi
-│       ├── jurnal/                             # Artikel jurnal ilmiah terindeks SINTA/Scopus
-│       ├── buku/                               # E-book & textbook rujukan
-│       ├── prosiding/                          # Makalah seminar nasional/internasional
-│       ├── laporan_resmi/                      # Whitepaper, regulasi pemerintah, dokumentasi standar
-│       └── skripsi_tesis/                      # Skripsi/tesis pembanding terdahulu
-│
-└── SOP/                                        # Standar Operasional Prosedur teknis
-    ├── INDEX_SOP.md                            # Pemetaan direktori seluruh dokumen SOP
-    ├── AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md # SOP Format, Layout, Margin, & Struktur BAB I–V
-    ├── AI_AGENTS_WRITING_INTEGRITY_HUMAN_AUTHORED_SOP.md # SOP Integritas AI (Permendikbud 39/2021)
-    ├── SOP_DIAGRAM.md                          # SOP Diagram Auto-SVG (React Flow + Dagre/ELK.js, Graphviz, D2) v4.0
-    └── SOP_REFERENSI.md                        # SOP Tata kelola siklus hidup referensi Harvard & Mendeley
+├── .github/                        # GitHub Actions CI & Issue/PR Templates
+├── .agents/skills/                 # 5 Antigravity Workspace Skills (progressive disclosure)
+├── config/                         # Konfigurasi deklaratif (thesis.yaml, document.yaml, chapters.yaml)
+├── drafts/                         # Naskah modular Markdown (00_BAGIAN_AWAL s.d. 08_DAFTAR_RIWAYAT_HIDUP)
+├── workspace/                      # skripsi_aktif.docx, builds/, previews/, reports/
+├── AI_program/
+│   ├── diagram_engine/             # Node.js Auto-SVG Engine (ELK.js, Dagre, @viz-js/viz, @drawio/mcp)
+│   ├── scripts/                    # 11 skrip inti (sync, docx_sync, build, diagram, charts, QA, release)
+│   ├── working/                    # template_skripsi_almuslim.docx & .snapshots/
+│   ├── tests/                      # Unit & integration tests (unittest)
+│   └── logs/ & temp/               # State progress.json & cache internal
+├── ASSETS/                         # logo_umuslim.jpg, DIAGRAM/ (STANDARD_EXAMPLES & GENERATED_TESTS), SCREENSHOOT/
+├── CONTOH_SKRIPSI/                 # Contoh rujukan anatomi dokumen (Contoh_skripsi.docx & .pdf)
+├── OUTPUT/                         # Produk final lolos Quality Gate (SKRIPSI_FINAL_*.docx & .pdf)
+├── REFERENSI/                      # reference_registry.yaml, index.md, bibliography.bib, & pdf/
+└── SOP/                            # INDEX_SOP.md, Pedoman Almuslim, Integrity, Diagram, Referensi
 ```
 
 ---
 
-## ⚡ Alur Cepat Memulai (Quick Start)
+## 🛠️ Referensi CLI Toolkit & 7 Mode Kerja
 
-### 1. Inisiasi Sesi Chat Pertama
-Saat memulai percakapan baru dengan AI Assistant (Antigravity, Cursor, Claude, atau ChatGPT), salin dan kirim isi berkas:
-👉 **[Chatpertama.txt](Chatpertama.txt)**  
-*Agent akan menjalankan audit pasif dan mengonfirmasi kesiapan lingkungan kerja tanpa mengubah file.*
-
-### 2. Definisikan Data Penelitian Anda
-Buka dan lengkapi atribut penelitian pada:
-👉 **[CONTEXT_SKRIPSI.txt](CONTEXT_SKRIPSI.txt)**  
-Isi nama, judul, rumusan masalah, metode, dan objek penelitian. Bagian yang belum ditentukan akan tetap berstatus `[NEEDS USER INPUT]`.
-
-1. **Inspeksi dan Sinkronisasi Awal**: Baca `AGENTS.md`, `CONTEXT_SKRIPSI.txt`, dan jalankan `python AI_program/scripts/sync_context.py --status`.
-2. **Mode Penulisan & Live Word**: Pilih prompt dari [CHEATSHEET_PROMPT.md](CHEATSHEET_PROMPT.md) atau gunakan skill `.agents/skills/` (diagram menggunakan Auto-SVG v4.0 / `drawio` MCP, revisi Word langsung menggunakan `word-mcp-live` dan `docx_sync.py`).
-3. **Audit & Rilis Terkunci**: Jalankan `python AI_program/scripts/qa_audit.py` dan ekspor final melalui `python AI_program/scripts/release_final.py`.
-
----
-
-## 🔄 7 Mode Kerja AI Agent
-
-| Mode | Fokus Pekerjaan | Acuan Utama |
+| Skrip (`AI_program/scripts/`) | Perintah Utama | Fungsi |
 |---|---|---|
-| **`AUDIT`** | Memeriksa kelengkapan berkas, istilah, dan format naskah | [AGENTS.md](AGENTS.md) |
-| **`RESEARCH`** | Mencari dan memvalidasi literatur jurnal ilmiah | [REFERENSI/index.md](REFERENSI/index.md) & [SOP_REFERENSI.md](SOP/SOP_REFERENSI.md) |
-| **`WRITING`** | Menyusun draf per-subbab dengan alur deduktif/induktif formal | [SOP_PENULISAN](SOP/AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md) |
-| **`DIAGRAM`** | Merancang ERD, Flowchart, dan UML monokrom (*Diagram-as-Code*) | [SOP/SOP_DIAGRAM.md](SOP/SOP_DIAGRAM.md) |
-| **`DOCUMENT`** | Menata tata letak naskah ke template Word resmi | [template_skripsi_almuslim.docx](AI_program/working/template_skripsi_almuslim.docx) |
-| **`QA`** | Audit 10 aspek kualitas, anti-slop, dan deteksi tag tertinggal | [AGENTS.md](AGENTS.md) (Bagian 17) |
-| **`FINALIZATION`** | Ekspor naskah final siap serah ke direktori rilis | [OUTPUT/](OUTPUT/) |
+| `sync_context.py` | `python AI_program/scripts/sync_context.py --sync` | Sinkronisasi 2-arah `CONTEXT_SKRIPSI.txt` ↔ `thesis.yaml` |
+| `sync_references.py` | `python AI_program/scripts/sync_references.py sync` | Generate `index.md`, `.bib`, & `07_DAFTAR_PUSTAKA.md` dari registry |
+| `docx_sync.py` | `python AI_program/scripts/docx_sync.py diff` | Deteksi editan manual, komentar dosen, *Track Changes*, & `pull` |
+| `build_skripsi.py` | `python AI_program/scripts/build_skripsi.py --bootstrap` | Kompilator Word 2-Pass + OMML dengan proteksi anti-timpa |
+| `render_diagram.py` | `python AI_program/scripts/render_diagram.py --all` | Render massal `.flow.json`/`.dot`/`.d2` → `.svg` monokrom |
+| `render_academic_diagrams.py` | `python AI_program/scripts/render_academic_diagrams.py` | Use Case, Chen ERD, DFD 0/1, Swimlane, Flowchart, Arsitektur |
+| `render_charts.py` | Import di skrip BAB IV/V | Grafik evaluasi & perangkingan 300 DPI monokrom berarsir |
+| `table_styler.py` | `restyle_all_tables_in_docx(path)` | Tabel 3 garis terbuka `<= 14.0 cm` secara *in-place* |
+| `qa_audit.py` | `python AI_program/scripts/qa_audit.py` | Audit Quality Gate v3.0 & auto-update `progress.json` |
+| `release_final.py` | `python AI_program/scripts/release_final.py` | Ekspor terkunci ke `OUTPUT/` hanya jika QA `PASSED` |
+
+**7 Mode Kerja Agent**: `AUDIT` · `RESEARCH` · `WRITING` · `DIAGRAM` · `DOCUMENT` · `QA` · `FINALIZATION` (detail prosedur per-mode tersedia pada `.agents/skills/*/SKILL.md`).
 
 ---
 
-## 📐 Standar Dokumen & Diagram
+## 🧪 Pengujian
 
-* **Tipografi & Margin**: Kertas A4 (80 gram), Margin Kiri 4 cm, Atas 4 cm, Kanan 3 cm, Bawah 3 cm. Font *Times New Roman* 12 pt, **Spasi 1.5**, Justified.
-* **Ketebalan Halaman**: Minimal **80 halaman (lembar)** naskah utama skripsi (BAB I s.d. BAB V), maksimal fleksibel sesuai tingkat kerumitan sistem dan data.
-* **Sistem Penomoran Halaman**:
-  - Bagian Awal: Angka Romawi kecil (`i, ii, iii...`) di tengah bawah.
-  - Bagian Utama: Angka Arab (`1, 2, 3...`) di kanan atas, kecuali halaman pertama setiap BAB berada di tengah bawah.
-* **Auto-SVG Diagram Engine Monokrom**: Seluruh diagram teknis diprogram menggunakan **React Flow + Dagre/ELK.js (`.flow.json`)**, **Graphviz (`.dot`)**, atau **D2 (`.d2`)** dan dirender otomatis menjadi **vektor SVG murni (`.svg`)** bergaris hitam presisi, latar putih bersih, tanpa bayangan (*shadow*), serta bebas warna dekoratif.
+```bash
+python -m unittest discover -s AI_program/tests -p "test_*.py" -v
+```
 
 ---
 
-## 📜 Kepatuhan Regulasi Akademik
-Template workspace ini dirancang mematuhi:
-- **Permendikbudristek No. 39 Tahun 2021** tentang Integritas Akademik dalam Menghasilkan Karya Ilmiah.
-- **Pedoman Penulisan Skripsi Program Sarjana (S1)** Fakultas Ilmu Komputer, Universitas Almuslim.
-- **Pedoman Umum Ejaan Bahasa Indonesia (PUEBI) / EYD Edisi V**.
+## 🤝 Kontribusi & Sitasi
+
+Kontribusi sangat terbuka! Silakan baca [CONTRIBUTING.md](CONTRIBUTING.md) dan [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) sebelum mengirim *Pull Request*.  
+Jika Anda memanfaatkan kerangka kerja atau skrip di repositori ini dalam penelitian atau bimbingan akademik, Anda dapat mengutipnya menggunakan metadata pada [CITATION.cff](CITATION.cff) (tombol **"Cite this repository"** di GitHub).
 
 ---
 
-<p align="center">
-  <i>Dikembangkan untuk mewujudkan penelitian akademik yang berintegritas, terstruktur, dan akuntabel.</i>
-</p>
+## 📄 Lisensi
+
+Repositori ini dilisensikan di bawah **[MIT License](LICENSE)** — bebas digunakan, dimodifikasi, dan diadaptasi untuk keperluan akademik maupun riset.

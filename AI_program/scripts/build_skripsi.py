@@ -69,7 +69,10 @@ from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls, qn
 from PIL import Image
 
-import win32com.client
+try:
+    import win32com.client
+except ImportError:
+    win32com = None
 import fitz
 
 from table_styler import style_academic_table, add_table_caption
@@ -1429,6 +1432,8 @@ def convert_latex_equations_in_doc(docx_path):
     persamaan matematika native Office Math (OMML) menggunakan Microsoft Word COM.
     Menghapus tepat 11 karakter '[EQ_LATEX] ' tanpa merusak tanda akhir paragraf.
     """
+    if win32com is None:
+        raise RuntimeError("Microsoft Word COM (pywin32) hanya tersedia pada Windows dengan MS Word terpasang.")
     docx_abs = os.path.abspath(docx_path)
     print(f"[*] Mengonversi placeholder rumus LaTeX ke Office Math native: {docx_abs}...")
     word = win32com.client.DispatchEx('Word.Application')
@@ -1458,6 +1463,8 @@ def convert_latex_equations_in_doc(docx_path):
 
 def convert_docx_to_pdf(docx_path, pdf_path):
     """Mengonversi dokumen Word (.docx) ke PDF secara presisi menggunakan Microsoft Word (win32com)."""
+    if win32com is None:
+        raise RuntimeError("Microsoft Word COM (pywin32) hanya tersedia pada Windows dengan MS Word terpasang.")
     docx_abs = os.path.abspath(docx_path)
     pdf_abs = os.path.abspath(pdf_path)
     os.makedirs(os.path.dirname(pdf_abs), exist_ok=True)

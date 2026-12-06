@@ -15,15 +15,15 @@ Workspace ini mengintegrasikan **4 Pilar MCP / Plugin Antigravity Desktop** deng
 
 ---
 
-## 2. KONFIGURASI MCP AKTIF (`C:\Users\HP643\.gemini\config\mcp_config.json`)
+## 2. KONFIGURASI MCP AKTIF (`~/.gemini/config/mcp_config.json`)
 
-Server MCP lokal berikut sudah terpasang dan dikonfigurasi secara non-destruktif berdampingan dengan `blender` dan `mendeley`:
+Server MCP lokal berikut dapat didaftarkan secara non-destruktif pada berkas konfigurasi MCP Antigravity Desktop (`<USER_HOME>\.gemini\config\mcp_config.json`):
 
 ```json
 {
   "mcpServers": {
     "word": {
-      "command": "C:\\Users\\HP643\\.local\\bin\\word-mcp-live.exe",
+      "command": "<USER_HOME>\\.local\\bin\\word-mcp-live.exe",
       "args": [],
       "env": {
         "MCP_AUTHOR": "Antigravity Thesis Assistant",
@@ -33,7 +33,7 @@ Server MCP lokal berikut sudah terpasang dan dikonfigurasi secara non-destruktif
     "drawio": {
       "command": "C:\\Program Files\\nodejs\\node.exe",
       "args": [
-        "d:\\Perkuliahan\\PEDOMAN_SKIPSI_AGENTS\\AI_program\\diagram_engine\\node_modules\\@drawio\\mcp\\src\\index.js"
+        "<REPO_ROOT>\\AI_program\\diagram_engine\\node_modules\\@drawio\\mcp\\src\\index.js"
       ]
     }
   }

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this workspace template or engine in your academic workflow, please cite it as below."
+title: "AI Thesis Workspace: Non-Destructive Hybrid Live-Word & Anti-Hallucination Academic Engine"
+version: "4.0.0"
+date-released: "2026-12-06"
+license: "MIT"
+repository-code: "https://github.com/skimatt/ai-thesis-workspace"
+url: "https://github.com/skimatt/ai-thesis-workspace"
+authors:
+  - name: "skimatt"
+keywords:
+  - academic-writing
+  - thesis-template
+  - anti-hallucination
+  - model-context-protocol
+  - antigravity
+  - python-docx
+  - diagram-as-code

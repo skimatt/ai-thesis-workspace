@@ -360,6 +360,38 @@ class TestWorkspaceEngine(unittest.TestCase):
         prog = json.loads(Path("AI_program/logs/progress.json").read_text(encoding="utf-8"))
         self.assertEqual(prog["status_summary"]["total_word_count"], words)
 
+    def test_open_source_repo_standards(self):
+        """Memastikan kelengkapan berkas open-source (LICENSE, CITATION.cff, CI, manifests) & privasi path."""
+        required_files = [
+            "LICENSE",
+            "CITATION.cff",
+            "requirements.txt",
+            "pyproject.toml",
+            "CHANGELOG.md",
+            "CONTRIBUTING.md",
+            "CODE_OF_CONDUCT.md",
+            "SECURITY.md",
+            ".gitattributes",
+            ".github/workflows/ci.yml",
+            ".github/ISSUE_TEMPLATE/bug_report.yml",
+            ".github/ISSUE_TEMPLATE/feature_request.yml",
+            ".github/PULL_REQUEST_TEMPLATE.md",
+        ]
+        for rf in required_files:
+            self.assertTrue(Path(rf).exists(), f"Berkas standar repo {rf} tidak ditemukan!")
+
+        self.assertIn("MIT License", Path("LICENSE").read_text(encoding="utf-8"))
+
+        cff = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8"))
+        self.assertEqual(cff.get("cff-version"), "1.2.0")
+        self.assertEqual(cff.get("license"), "MIT")
+
+        ci_yml = yaml.safe_load(Path(".github/workflows/ci.yml").read_text(encoding="utf-8"))
+        self.assertIn("jobs", ci_yml)
+
+        mcp_guide = Path("MCP_TOOLKIT_GUIDE.md").read_text(encoding="utf-8")
+        self.assertNotIn("HP643", mcp_guide)
+
 
 if __name__ == "__main__":
     unittest.main()

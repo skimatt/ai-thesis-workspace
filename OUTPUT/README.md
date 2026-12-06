@@ -1,15 +1,15 @@
 # OUTPUT - DIREKTORI PRODUK FINAL SKRIPSI
 
-Direktori ini **HANYA** diperuntukkan bagi naskah dan dokumen final yang telah melewati seluruh tahapan Quality Gate dan siap diserahkan kepada dosen atau dicetak.
+Direktori ini **HANYA** diperuntukkan bagi naskah final yang telah lolos 100% Quality Gate v3.0 melalui `python AI_program/scripts/release_final.py`.
 
 ## Aturan Berkas di Direktori Ini:
-1. **Dilarang Menyimpan Berkas Draft Sementara**: Draf kerja wajib berada di `AI_program/working/` atau `AI_program/temp/`.
+1. **Hard Gate Terkunci**: Ekspor ke `OUTPUT/` hanya diizinkan melalui `release_final.py` setelah `qa_audit.py` berstatus `PASSED`.
 2. **Kriteria Kelolosan Quality Gate**:
-   - Tidak ada placeholder `[NEEDS USER INPUT]`, `[DATA REQUIRED]`, atau komentar debug.
-   - Seluruh sitasi cocok 100% dengan `REFERENSI/index.md` dan berstatus `VERIFIED`.
-   - Tidak ada data, statistik, atau hasil pengujian fiktif.
-   - Format margin, jenis font, penomoran halaman (romawi/arab), dan heading styles lolos uji terhadap `SOP/AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md`.
-   - Seluruh gambar dan tabel memiliki nomor, judul, dan penjelasan di dalam paragraf.
-3. **Format Berkas**:
-   - `*.docx` (Dokumen naskah terformat standar Word Universitas Almuslim)
-   - `*.pdf` (Dokumen siap cetak)
+   - 0 placeholder (`[NEEDS USER INPUT]`, `[DATA REQUIRED]`, template `[...]`).
+   - 100% sitasi Harvard terverifikasi di `REFERENSI/reference_registry.yaml` (`VERIFIED`/`USED`), 0 sitasi gaya IEEE `[1]`, dan 0 *orphan bibliography*.
+   - Bebas data/statistik fiktif dan bebas simbol bullet (`*`, `-`, `•`).
+   - Format margin A4 `4-4-3-3 cm`, *Times New Roman*, penomoran halaman Romawi/Arab, serta tebal minimal `80 halaman`.
+   - Tidak ada komentar Word atau *Track Changes* menggantung pada `workspace/skripsi_aktif.docx`.
+3. **Penamaan Baku**:
+   - `SKRIPSI_FINAL_[NAMA]_[TAHUN].docx`
+   - `SKRIPSI_FINAL_[NAMA]_[TAHUN].pdf`

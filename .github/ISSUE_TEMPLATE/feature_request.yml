@@ -1,0 +1,19 @@
+name: Feature Request
+description: Usulkan template kampus baru, tipe diagram, atau peningkatan workflow AI Agent.
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Latar Belakang / Kebutuhan
+      description: Jelaskan fitur atau preset akademik yang ingin ditambahkan.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solusi yang Diusulkan
+      description: Gambarkan perubahan pada skrip, config/, SOP/, atau .agents/skills/.
+    validations:
+      required: true

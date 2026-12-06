@@ -1,0 +1,29 @@
+name: Bug Report
+description: Laporkan bug pada skrip Python, Auto-SVG Engine, Word Sync, atau Quality Gate.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Ringkasan Masalah
+      description: Jelaskan secara singkat bug yang terjadi dan perilaku yang seharusnya.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Langkah Reproduksi
+      description: Perintah atau skenario yang memicu masalah.
+      placeholder: |
+        1. Jalankan `python AI_program/scripts/...`
+        2. Muncul error ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Lingkungan (OS / Python / Node / Word)
+      placeholder: "Windows 11, Python 3.11.9, Node 24, MS Word 2021"
+    validations:
+      required: true
