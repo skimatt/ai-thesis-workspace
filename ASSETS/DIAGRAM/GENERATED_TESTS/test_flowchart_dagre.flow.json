@@ -1,0 +1,95 @@
+{
+  "title": "Flowchart Metode Weighted Product (WP)",
+  "diagramType": "flowchart",
+  "layout": "dagre",
+  "direction": "TB",
+  "nodeSpacing": 40,
+  "layerSpacing": 52,
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Mulai",
+      "shape": "terminator"
+    },
+    {
+      "id": "in",
+      "label": "Input Data Kriteria, Bobot, & Alternatif",
+      "shape": "io"
+    },
+    {
+      "id": "norm",
+      "label": "Perbaikan Bobot (Normalisasi Sigma W = 1)",
+      "shape": "process"
+    },
+    {
+      "id": "vec_s",
+      "label": "Hitung Vektor S (Perkalian Pangkat Bobot)",
+      "shape": "process"
+    },
+    {
+      "id": "vec_v",
+      "label": "Hitung Vektor V (Nilai Relatif Preferensi)",
+      "shape": "process"
+    },
+    {
+      "id": "check",
+      "label": "Data Valid?",
+      "shape": "decision"
+    },
+    {
+      "id": "rank",
+      "label": "Urutkan Peringkat Tertinggi ke Terendah",
+      "shape": "process"
+    },
+    {
+      "id": "out",
+      "label": "Tampilkan Laporan Rekomendasi",
+      "shape": "io"
+    },
+    {
+      "id": "end",
+      "label": "Selesai",
+      "shape": "terminator"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "in"
+    },
+    {
+      "source": "in",
+      "target": "check"
+    },
+    {
+      "source": "check",
+      "target": "in",
+      "label": "Tidak"
+    },
+    {
+      "source": "check",
+      "target": "norm",
+      "label": "Ya"
+    },
+    {
+      "source": "norm",
+      "target": "vec_s"
+    },
+    {
+      "source": "vec_s",
+      "target": "vec_v"
+    },
+    {
+      "source": "vec_v",
+      "target": "rank"
+    },
+    {
+      "source": "rank",
+      "target": "out"
+    },
+    {
+      "source": "out",
+      "target": "end"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 256 1014" width="256" height="1014">
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-solid-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="-8" y="-8" width="256" height="1014" fill="#FFFFFF"/>
+  <g class="layer-groups">
+
+  </g>
+  <g class="layer-edges">
+<g class="edge" data-id="e_0">
+<path d="M 120.0 62.0 L 120.0 88.0 L 120.0 108.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="120.0,114.0 115.8,105.0 124.2,105.0" fill="#000000"/>
+</g>
+<g class="edge" data-id="e_1">
+<path d="M 110.1 168.0 L 97.4 203.0 L 107.1 232.3" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="109.0,238.0 102.2,230.8 110.2,228.1" fill="#000000"/>
+</g>
+<g class="edge" data-id="e_2">
+<path d="M 131.0 238.0 L 142.6 203.0 L 131.9 173.6" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="129.9,168.0 136.9,175.0 129.0,177.9" fill="#000000"/>
+<rect x="121.4" y="193.5" width="42.5" height="19.0" fill="#FFFFFF" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="10.5" font-weight="normal" fill="#000000"><tspan x="142.6" y="203.0">Tidak</tspan></text>
+</g>
+<g class="edge" data-id="e_3">
+<path d="M 120.0 304.0 L 120.0 339.0 L 120.0 368.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="120.0,374.0 115.8,365.0 124.2,365.0" fill="#000000"/>
+<rect x="108.5" y="329.5" width="23.0" height="19.0" fill="#FFFFFF" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="10.5" font-weight="normal" fill="#000000"><tspan x="120.0" y="339.0">Ya</tspan></text>
+</g>
+<g class="edge" data-id="e_4">
+<path d="M 120.0 444.0 L 120.0 470.0 L 120.0 490.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="120.0,496.0 115.8,487.0 124.2,487.0" fill="#000000"/>
+</g>
+<g class="edge" data-id="e_5">
+<path d="M 120.0 566.0 L 120.0 592.0 L 120.0 612.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="120.0,618.0 115.8,609.0 124.2,609.0" fill="#000000"/>
+</g>
+<g class="edge" data-id="e_6">
+<path d="M 120.0 672.0 L 120.0 698.0 L 120.0 718.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="120.0,724.0 115.8,715.0 124.2,715.0" fill="#000000"/>
+</g>
+<g class="edge" data-id="e_7">
+<path d="M 120.0 778.0 L 120.0 804.0 L 120.0 824.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="120.0,830.0 115.8,821.0 124.2,821.0" fill="#000000"/>
+</g>
+<g class="edge" data-id="e_8">
+<path d="M 120.0 884.0 L 120.0 910.0 L 120.0 930.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+<polygon points="120.0,936.0 115.8,927.0 124.2,927.0" fill="#000000"/>
+</g>
+  </g>
+  <g class="layer-nodes">
+<g class="node node-terminator" data-id="start">
+<rect x="60.0" y="20.0" width="120.0" height="42.0" rx="21.0" ry="21.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="12" font-weight="bold" fill="#000000"><tspan x="120.0" y="41.0">Mulai</tspan></text>
+</g>
+<g class="node node-io" data-id="in">
+<polygon points="36.0,114.0 220.0,114.0 204.0,168.0 20.0,168.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="120.0" y="133.5">Input Data Kriteria,</tspan><tspan x="120.0" y="148.5">Bobot, &amp; Alternatif</tspan></text>
+</g>
+<g class="node node-process" data-id="norm">
+<rect x="22.6" y="374.0" width="194.8" height="70.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="120.0" y="394.0">Perbaikan Bobot</tspan><tspan x="120.0" y="409.0">(Normalisasi Sigma W =</tspan><tspan x="120.0" y="424.0">1)</tspan></text>
+</g>
+<g class="node node-process" data-id="vec_s">
+<rect x="37.4" y="496.0" width="165.2" height="70.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="120.0" y="516.0">Hitung Vektor S</tspan><tspan x="120.0" y="531.0">(Perkalian Pangkat</tspan><tspan x="120.0" y="546.0">Bobot)</tspan></text>
+</g>
+<g class="node node-process" data-id="vec_v">
+<rect x="22.6" y="618.0" width="194.8" height="54.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="120.0" y="637.5">Hitung Vektor V (Nilai</tspan><tspan x="120.0" y="652.5">Relatif Preferensi)</tspan></text>
+</g>
+<g class="node node-decision" data-id="check">
+<polygon points="120.0,238.0 187.7,271.0 120.0,304.0 52.3,271.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11" font-weight="normal" fill="#000000"><tspan x="120.0" y="271.0">Data Valid?</tspan></text>
+</g>
+<g class="node node-process" data-id="rank">
+<rect x="26.3" y="724.0" width="187.4" height="54.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="120.0" y="743.5">Urutkan Peringkat</tspan><tspan x="120.0" y="758.5">Tertinggi ke Terendah</tspan></text>
+</g>
+<g class="node node-io" data-id="out">
+<polygon points="47.1,830.0 208.9,830.0 192.9,884.0 31.1,884.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="120.0" y="849.5">Tampilkan Laporan</tspan><tspan x="120.0" y="864.5">Rekomendasi</tspan></text>
+</g>
+<g class="node node-terminator" data-id="end">
+<rect x="60.0" y="936.0" width="120.0" height="42.0" rx="21.0" ry="21.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="12" font-weight="bold" fill="#000000"><tspan x="120.0" y="957.0">Selesai</tspan></text>
+</g>
+  </g>
+</svg>

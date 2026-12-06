@@ -23,8 +23,11 @@
 
 ## 2. REPOSITORI DAN KATALOG REFERENSI
 
-Seluruh referensi yang dikumpulkan dan digunakan harus tercatat di dalam:  
-`REFERENSI/index.md`
+Seluruh referensi yang dikumpulkan dan digunakan dikelola melalui *Single Source of Truth* pada `REFERENSI/reference_registry.yaml` dan disinkronkan otomatis ke `REFERENSI/index.md`, `REFERENSI/bibliography.bib`, serta `drafts/07_DAFTAR_PUSTAKA.md` menggunakan:
+```powershell
+python AI_program/scripts/sync_references.py sync
+```
+Untuk riset pustaka, gunakan MCP `mendeley` atau skill `scientific-literature` (`literature-search-openalex`, `literature-search-europepmc`, `citation-checker`), lalu simpan berkas PDF fisik ke subfolder `REFERENSI/pdf/` yang sesuai.
 
 ### 2.1 Format ID Referensi
 Setiap literatur wajib diberi pengenal unik:
@@ -84,8 +87,9 @@ Prioritas pencarian dan penggunaan sumber:
 
 ## 5. FORMAT SITASI DAN DAFTAR PUSTAKA
 
-1. Format sitasi dalam naskah mengikuti gaya IEEE atau APA sesuai ketentuan resmi Universitas Almuslim (lihat [SOP_FORMAT.md](AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md)).
+1. Format sitasi dalam naskah wajib mengikuti gaya **Harvard (Nama, Tahun)** sesuai ketentuan resmi FIKOM Universitas Almuslim (lihat [AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md](AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md)). Dilarang menggunakan sistem angka IEEE `[1]` atau mencampur gaya sitasi.
 2. Setiap kali sitasi dimasukkan ke draf BAB I–V, agen **WAJIB** memastikan:
    - Sumber terdaftar di `REFERENSI/index.md` dengan status minimal `VERIFIED`.
    - File PDF sumber ada di folder `REFERENSI/` jika menggunakan file offline.
    - Informasi di naskah merefleksikan isi asli artikel, bukan hasil tebakan.
+3. Daftar Pustaka disusun secara alfabetis berdasarkan nama belakang pengarang pertama tanpa nomor urut, menggunakan format gantung (*hanging indent*), spasi 1.0 dalam satu entri, dan spasi 1.5 antar-entri pustaka.

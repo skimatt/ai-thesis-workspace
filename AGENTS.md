@@ -1,308 +1,166 @@
 # AGENTS.md
-# MASTER AGENT GOVERNANCE & CONTROL
-# PUSAT KENDALI WORKSPACE PENULISAN SKRIPSI INFORMATIKA
+# MASTER AGENT GOVERNANCE & CONTROL (v4.0 — ANTIGRAVITY HYBRID LIVE-WORD EDITION)
+# PUSAT KENDALI WORKSPACE PENULISAN SKRIPSI INFORMATIKA — UNIVERSITAS ALMUSLIM
 
-**Document ID:** AGENTS-MASTER-003  
-**Version:** 3.0 (Full Workspace Mapped & Enhanced)  
-**Status:** MANDATORY & STRICT ENFORCEMENT  
-**Scope:** Seluruh AI Agent yang beroperasi di workspace ini.  
+**Document ID:** AGENTS-MASTER-004 | **Version:** 4.0 | **Status:** MANDATORY & STRICT ENFORCEMENT  
+**Scope:** Seluruh AI Agent di workspace ini. Prosedur detail per-mode tersedia pada `.agents/skills/*/SKILL.md`.
 
 ---
 
-## 1. TUJUAN WORKSPACE (WORKSPACE OBJECTIVE)
-Workspace ini dirancang sebagai lingkungan kerja terpadu, terkontrol, konsisten, dan aman dari halusinasi AI untuk mendampingi mahasiswa Informatika (khususnya sivitas akademika Universitas Almuslim) dalam merancang, menulis, memeriksa, dan memfinalisasi naskah skripsi akademik yang sah (*human-authored*).
-
-AI Agent berperan sebagai **Asisten Pendamping** (Academic Writing Assistant, Research Assistant, Document Engineering Assistant, Quality Assurance Assistant).  
-AI Agent **BUKAN** pemilik penelitian, bukan pengganti mahasiswa, dan bukan sumber kebenaran data empiris.
+## 1. TUJUAN WORKSPACE
+Workspace ini mendampingi mahasiswa Informatika (FIKOM Universitas Almuslim) dalam merancang, menulis, menyunting secara *live* di Word, memeriksa, dan memfinalisasi naskah skripsi akademik yang sah (*human-authored*). AI Agent adalah asisten pendamping, bukan pemilik riset dan bukan sumber kebenaran data empiris.
 
 ---
 
 ## 2. PRINSIP UTAMA: 4 PILAR ANTI-HALUSINASI
-Setiap AI Agent yang beroperasi di workspace ini terikat mati oleh 4 prinsip utama:
+1. **DO NOT INVENT**: Dilarang mengarang informasi, regulasi, teori, atau fakta tanpa sumber resmi terverifikasi.
+2. **NO SOURCE, NO CLAIM**: Dilarang membuat klaim ilmiah/sitasi tanpa sumber berstatus `VERIFIED`/`USED` di [REFERENSI/reference_registry.yaml](REFERENSI/reference_registry.yaml).
+3. **NO DATA, NO RESULT**: Dilarang mengarang responden, bobot, akurasi, confusion matrix, atau hasil uji sebelum data riil diserahkan mahasiswa.
+4. **NO APPROVAL, NO STRUCTURAL CHANGE**: Dilarang merombak judul, rumusan masalah, batasan, atau metode `LOCKED` di [CONTEXT_SKRIPSI.txt](CONTEXT_SKRIPSI.txt) tanpa izin eksplisit pengguna.
 
+---
+
+## 3. PETA LENGKAP STRUKTUR WORKSPACE
 ```text
-+--------------------------------------------------------------------------+
-| 1. DO NOT INVENT (DILARANG MENGARANG)                                   |
-|    Jangan pernah menciptakan informasi, regulasi, teori, atau fakta     |
-|    yang tidak didukung oleh sumber resmi yang diverifikasi.             |
-|                                                                          |
-| 2. NO SOURCE, NO CLAIM                                                   |
-|    Jangan membuat klaim ilmiah atau sitasi tanpa sumber nyata di         |
-|    REFERENSI/index.md yang berstatus VERIFIED.                           |
-|                                                                          |
-| 3. NO DATA, NO RESULT                                                    |
-|    Jangan pernah membuat angka responden, akurasi, metrik pengujian,     |
-|    atau kesimpulan kalkulasi sebelum data riil diserahkan pengguna.      |
-|                                                                          |
-| 4. NO APPROVAL, NO STRUCTURAL CHANGE                                     |
-|    Jangan pernah merombak judul, rumusan masalah, batasan, atau metode   |
-|    penelitian yang sudah dikunci tanpa persetujuan eksplisit pengguna.   |
-+--------------------------------------------------------------------------+
+PEDOMAN_SKIPSI_AGENTS/
+├── AGENTS.md                       <- Pusat kendali governance (<23 KB, termuat utuh)
+├── CONTEXT_SKRIPSI.txt             <- Parameter riset & identitas (sinkron <-> thesis.yaml)
+├── konteks.txt                     <- Pointer resmi ke CONTEXT_SKRIPSI.txt
+├── CHEATSHEET_PROMPT.md            <- Katalog prompt siap pakai per mode & per BAB
+├── Chatpertama.txt / chatkedua.txt <- Prompt sinkronisasi awal & eksekusi penuh
+├── MCP_TOOLKIT_GUIDE.md            <- Panduan integrasi Word Live, Draw.io, Mendeley, & Toolkit
+├── new_project.py                  <- Inisialisasi 1-klik proyek & validasi environment/MCP
+├── .agents/skills/                 <- 5 Antigravity Workspace Skills (progressive disclosure)
+│   ├── skripsi-word-live/          <- Protokol Word Live MCP + docx_sync.py (non-destruktif)
+│   ├── skripsi-riset-pustaka/      <- Protokol Mode RESEARCH (Mendeley + sync_references.py)
+│   ├── skripsi-diagram-tabel/      <- Protokol Auto-SVG, Grafik, Draw.io MCP, & Open Table
+│   ├── skripsi-penulisan-bab/      <- Protokol Mode WRITING 6 BAB (EYD V, Anti-Bullet, OMML)
+│   └── skripsi-qa-finalisasi/      <- Protokol Quality Gate v3.0 & Hard Release Gate
+├── config/                         <- thesis.yaml, document.yaml, chapters.yaml
+├── drafts/                         <- Naskah Markdown modular (00_BAGIAN_AWAL s.d. 08_RIWAYAT_HIDUP)
+├── workspace/                      <- Area kerja aktif & hasil staging
+│   ├── skripsi_aktif.docx          <- Dokumen Word kerja utama (dilindungi anti-timpa)
+│   ├── builds/                     <- Hasil kompilasi bootstrap (skripsi_draft.docx & .pdf)
+│   └── reports/                    <- qa_audit_report (.txt/.json) & word_diff_report (.md/.json)
+├── AI_program/
+│   ├── diagram_engine/             <- Node.js Auto-SVG (ELK.js, Dagre, @viz-js/viz, @drawio/mcp)
+│   ├── scripts/
+│   │   ├── sync_context.py         <- Sinkronisasi 2-arah CONTEXT_SKRIPSI.txt <-> thesis.yaml
+│   │   ├── sync_references.py      <- Single Source of Truth -> index.md, .bib, 07_DAFTAR_PUSTAKA.md
+│   │   ├── docx_sync.py            <- Diff snapshot, inspeksi Comments/Track Changes, & Word->MD pull
+│   │   ├── build_skripsi.py        <- Compiler 2-Pass (--bootstrap / anti-timpa guard)
+│   │   ├── render_diagram.py       <- CLI unified renderer (.flow.json/.dot/.d2 -> .svg & 300 DPI)
+│   │   ├── render_academic_diagrams.py <- Use Case, Chen ERD, DFD 0/1, Swimlane, Flowchart, Arsitektur
+│   │   ├── render_charts.py        <- Grafik hasil pengujian monokrom berarsir (matplotlib 300 DPI)
+│   │   ├── table_styler.py         <- Tabel 3 garis terbuka & restyle in-place dokumen Word
+│   │   ├── qa_audit.py             <- Quality Gate v3.0 + auto-update progress.json
+│   │   └── release_final.py        <- Hard Gate ekspor ke OUTPUT/ (tolak jika QA != PASSED)
+│   ├── working/                    <- template_skripsi_almuslim.docx & .snapshots/
+│   ├── tests/                      <- Unit & integration tests (unittest)
+│   ├── temp/ & logs/               <- Cache SVG, shadow reader, & progress.json
+├── ASSETS/                         <- logo_umuslim.jpg, DIAGRAM/ (STANDARD_EXAMPLES/), SCREENSHOOT/
+├── CONTOH_SKRIPSI/                 <- Contoh struktur praktik penulisan (Contoh_skripsi.docx)
+├── OUTPUT/                         <- Produk final lolos Quality Gate (SKRIPSI_FINAL_*.docx/.pdf)
+├── REFERENSI/                      <- reference_registry.yaml, index.md, bibliography.bib, & pdf/
+└── SOP/                            <- INDEX_SOP.md, Pedoman Almuslim, Integrity, Diagram, Referensi
 ```
 
 ---
 
-## 3. PETA LENGKAP STRUKTUR WORKSPACE & FUNGSI SETIAP DIREKTORI
+## 4. URUTAN MEMBACA & HIERARKI ATURAN (6 LEVEL)
+**Urutan Baca Awal**: `AGENTS.md` -> `CONTEXT_SKRIPSI.txt` (jalankan `sync_context.py --status`) -> [SOP/INDEX_SOP.md](SOP/INDEX_SOP.md) -> Skill `.agents/skills/` terkait -> [REFERENSI/index.md](REFERENSI/index.md) -> Cek `docx_sync.py diff` bila `workspace/skripsi_aktif.docx` sudah ada.
 
-Berikut adalah pemetaan menyeluruh 100% berkas dan folder di dalam workspace yang wajib dipahami oleh seluruh agent:
-
-```text
-PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/
-├── AGENTS.md                                   <- Master governance & pusat kendali utama workspace (v3.0)
-├── CONTEXT_SKRIPSI.txt                         <- Berkas master konteks, metodologi, & status riset (LOCKED)
-├── konteks.txt                                 <- Pointer resmi ke CONTEXT_SKRIPSI.txt
-├── CHEATSHEET_PROMPT.md                        <- Repositori prompt siap pakai untuk 7 mode kerja & per-BAB
-├── Chatpertama.txt                             <- Prompt inisiasi sinkronisasi & audit kesiapan agent baru
-│
-├── AI_program/                                 <- Area kerja internal agent (script, parsing, intermediate)
-│   ├── README.md                               <- Regulasi disiplin berkas sementara vs data resmi
-│   ├── scripts/                                <- Skrip otomasi & pemrosesan dokumen lokal
-│   │   └── create_template_docx.py             <- Generator programmatic template Word resmi Almuslim
-│   ├── working/                                <- Draf kerja naskah yang sedang diedit
-│   │   └── template_skripsi_almuslim.docx      <- MASTER TEMPLATE WORD BAKU (A4, 4-4-3-3, Section Breaks)
-│   ├── temp/                                   <- Berkas cache & konversi sementara
-│   └── logs/                                   <- Log eksekusi & riwayat pemeriksaan naskah
-│
-├── ASSETS/                                     <- Material visual penunjang dokumen skripsi
-│   ├── logo_umuslim.jpg                        <- Logo resmi Universitas Almuslim untuk Cover (lebar 4.5 cm)
-│   ├── DIAGRAM/                                <- Direktori penyimpanan file diagram teknis (.mmd, .puml, .svg, .png)
-│   │   └── SOP.md                              <- Salinan pedoman teknis diagram monokromatik
-│   └── SCREENSHOOT/                            <- Tangkapan layar antarmuka sistem riil dari mahasiswa
-│       └── README.md                           <- Panduan penomoran & etika bukti visual sistem
-│
-├── CONTOH_SKRIPSI/                             <- Repositori berkas pembanding struktur penulisan
-│   └── Contoh_skripsi.docx                     <- Rujukan gaya bahasa & anatomi skripsi (Metode WP - Arza Ulfa S.)
-│
-├── OUTPUT/                                     <- Direktori produk akhir naskah yang LOLOS Quality Gate
-│   └── README.md                               <- Kriteria ketat dokumen final siap serah
-│
-├── REFERENSI/                                  <- Repositori literatur ilmiah primer & sekunder
-│   └── index.md                                <- Master catalog pustaka terverifikasi (REF-001 dst.)
-│
-└── SOP/                                        <- Standar Operasional Prosedur teknis penulisan
-    ├── INDEX_SOP.md                            <- Indeks direktori pemetaan seluruh dokumen SOP
-    ├── AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md <- SOP_PENULISAN & SOP_FORMAT naskah Almuslim
-    ├── AI_AGENTS_WRITING_INTEGRITY_HUMAN_AUTHORED_SOP.md <- SOP_AI_INTEGRITY & kepatuhan Permendikbud 39/2021
-    ├── SOP_DIAGRAM.md                          <- SOP_DIAGRAM teknis Diagram-as-Code monokrom v2.0
-    └── SOP_REFERENSI.md                        <- SOP_REFERENSI tata kelola siklus hidup pustaka
-```
+**Hierarki Aturan (Jika Terjadi Konflik)**:
+1. **Level 1**: Instruksi langsung pengguna saat ini.
+2. **Level 2**: `AGENTS.md` (Master Governance).
+3. **Level 3**: `CONTEXT_SKRIPSI.txt` & `config/thesis.yaml` (Substansi Riset Terkunci).
+4. **Level 4**: Dokumen SOP resmi di folder `SOP/`.
+5. **Level 5**: Referensi ilmiah terverifikasi & `CONTOH_SKRIPSI/Contoh_skripsi.docx`.
+6. **Level 6**: Pengetahuan umum AI Agent (tidak boleh mengesampingkan Level 1–5).
 
 ---
 
-## 4. URUTAN MEMBACA FILE (FIRST ACTION RULE)
-Sebelum menjalankan tugas substantif apa pun, AI Agent **WAJIB** membaca file dengan urutan berjenjang:
-
-```text
-1. AGENTS.md                  (Pahami batas wewenang & master governance)
-       ↓
-2. CONTEXT_SKRIPSI.txt        (Pahami identitas, rumusan masalah, & status riset terkunci)
-       ↓
-3. SOP/INDEX_SOP.md           (Pilih SOP yang relevan dengan tugas spesifik)
-       ↓
-4. SUMBER / REFERENSI riil    (Cek bukti referensi di REFERENSI/index.md & data pengguna)
-       ↓
-5. PERENCANAAN (PLAN)         (Susun rencana kerja sebelum eksekusi)
-       ↓
-6. EKSEKUSI (EXECUTE)         (Lakukan tugas sesuai mode kerja yang dipilih pengguna)
-       ↓
-7. VERIFIKASI & QA            (Uji kepatuhan terhadap 10 aspek QC & fakta)
-       ↓
-8. OUTPUT                     (Serahkan hasil akhir hanya jika lolos Quality Gate)
-```
+## 5. 7 MODE KERJA AGENT
+1. **`AUDIT`**: Memeriksa kelengkapan berkas, diff Word, format, dan integritas sitasi tanpa perubahan destruktif.
+2. **`RESEARCH`**: Mencari, mengaudit, dan menyinkronkan literatur ke `REFERENSI/reference_registry.yaml` via `sync_references.py`.
+3. **`WRITING`**: Menyusun/merevisi draf per-subbab sesuai `CONTEXT_SKRIPSI.txt` dan sumber `VERIFIED`.
+4. **`DIAGRAM`**: Membuat diagram vektor monokrom (`render_academic_diagrams.py` / `drawio` MCP) & grafik data riil (`render_charts.py`).
+5. **`DOCUMENT`**: Mengelola `workspace/skripsi_aktif.docx` secara non-destruktif via `word` MCP & `docx_sync.py`.
+6. **`QA`**: Menjalankan `qa_audit.py` v3.0 terhadap 10 aspek Quality Gate.
+7. **`FINALIZATION`**: Merilis dokumen lolos QA ke `OUTPUT/` melalui `release_final.py`.
 
 ---
 
-## 5. HIERARKI ATURAN (RULE HIERARCHY)
-Jika timbul perbedaan pendapat, konflik teks, atau ambiguitas aturan, AI Agent **WAJIB** tunduk pada hierarki 6 level berikut:
-
-* **LEVEL 1 : Instruksi langsung pengguna saat ini.** (Kebutuhan spesifik & arahan mutlak mahasiswa).
-* **LEVEL 2 : AGENTS.md.** (Pusat kendali master governance workspace).
-* **LEVEL 3 : CONTEXT_SKRIPSI.txt (konteks.txt).** (Substansi, parameter, & data resmi penelitian).
-* **LEVEL 4 : SOP di dalam folder `SOP/`.** (Pedoman format, penulisan, diagram, referensi, & integritas).
-* **LEVEL 5 : Referensi ilmiah terverifikasi & contoh skripsi.** (Bahan pendukung dan rujukan praktik).
-* **LEVEL 6 : Pengetahuan umum AI Agent.** (Hanya pelengkap; dilarang mengesampingkan Level 1–5).
-
----
-
-## 6. WORKFLOW AGENT & 7 MODE KERJA
-Setiap penugasan harus didefinisikan secara sadar ke dalam salah satu dari **7 Mode Kerja**:
-
-1. **`AUDIT`**: Memeriksa kelengkapan berkas, konsistensi istilah, format naskah, dan integritas sitasi tanpa mengubah isi secara destruktif.
-2. **`RESEARCH`**: Mencari, memverifikasi, dan mencatat literatur ke `REFERENSI/index.md` dengan status pelacakan ketat.
-3. **`WRITING`**: Menyusun draf kalimat per paragraf berlandaskan data di `CONTEXT_SKRIPSI.txt` dan sitasi di `REFERENSI/index.md`.
-4. **`DIAGRAM`**: Merancang arsitektur, ERD, flowchart, atau UML monokrom sesuai [SOP/SOP_DIAGRAM.md](file:///D:/Perkuliahan/PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/SOP/SOP_DIAGRAM.md).
-5. **`DOCUMENT`**: Memformat layout dokumen Word menggunakan template master [AI_program/working/template_skripsi_almuslim.docx](file:///D:/Perkuliahan/PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/AI_program/working/template_skripsi_almuslim.docx).
-6. **`QA` (Quality Assurance)**: Menjalankan audit menyeluruh terhadap 10 poin kontrol kualitas.
-7. **`FINALIZATION`**: Mempersiapkan rilis dokumen final ke folder `OUTPUT/` setelah mendapat persetujuan pengguna.
-
-Siklus eksekusi tugas wajib mengikuti rantai:
-$$\text{READ} \rightarrow \text{UNDERSTAND} \rightarrow \text{CHECK CONTEXT} \rightarrow \text{CHECK SOP} \rightarrow \text{PLAN} \rightarrow \text{EXECUTE} \rightarrow \text{QA} \rightarrow \text{OUTPUT}$$
+## 6. ATURAN PENELITIAN, PENULISAN, & ANTI-BULLET
+1. **Penelitian**: Berakar pada objek riset nyata di `CONTEXT_SKRIPSI.txt`; metode pengembangan sistem & algoritma diaplikasikan sesuai teori formal tanpa manipulasi hasil.
+2. **Bahasa Akademik**: Bahasa Indonesia baku PUEBI/EYD V, paragraf deduktif/induktif (*Topic Sentence* + pengembang + bukti), bebas *AI slop*, istilah asing dicetak *italic* secara konsisten.
+3. **Larangan Simbol Poin Bulat (Strict Anti-Bullet Rule)**: Dilarang keras memakai `•`, `*`, `-` di naskah utama. Gunakan penomoran alfanumerik bertingkat 4 level:
+   - Tingkat 1: `1.`, `2.`, `3.` (Left 1.25 cm, hanging -0.75 cm)
+   - Tingkat 2: `a.`, `b.`, `c.` (Left 1.75 cm, hanging -0.50 cm)
+   - Tingkat 3: `1)`, `2)` / `a)`, `b)` (Left 2.25 cm, hanging -0.50 cm)
+   - Tingkat 4: `(1)`, `(2)` / `(a)`, `(b)` (Left 2.50 cm, hanging -0.50 cm)
 
 ---
 
-## 7. ATURAN PENELITIAN (RESEARCH RULES)
-1. Penelitian skripsi harus berakar pada masalah nyata di objek/lokasi riset yang ditentukan mahasiswa di `CONTEXT_SKRIPSI.txt`.
-2. Metode pengembangan sistem (Waterfalls, Agile, RAD, Prototipe) dan algoritma inti (WP, AHP, SAW, KNN, CNN, dll.) harus diaplikasikan sesuai teori formal.
-3. AI Agent dilarang memanipulasi langkah metodologis agar sistem terlihat sempurna atau instan.
+## 7. ATURAN REFERENSI, SITASI, & DATA PENELITIAN
+1. **Single Source of Truth Pustaka**: Catat sumber di `REFERENSI/reference_registry.yaml` via `sync_references.py` (`DISCOVERED` -> `DOWNLOADED` -> `READ` -> `VERIFIED` -> `USED`). Hanya status `VERIFIED`/`USED` yang boleh disitasi.
+2. **Gaya Sitasi Harvard Resmi**: Wajib format `(Nama, Tahun)` atau `Nama (Tahun)`. **DILARANG keras memakai gaya IEEE `[1]`**.
+3. **No Orphan Citations**: Seluruh kutipan di BAB I–VI wajib ada di `07_DAFTAR_PUSTAKA.md` & berstatus `VERIFIED`/`USED`, dan sebaliknya. Daftar Pustaka disusun alfabetis tanpa nomor urut (*hanging indent* 1.25 cm, spasi 1.0 dalam entri, 1.5 antar-entri).
+4. **No Data, No Result**: Dilarang memalsukan data responden, bobot, hasil hitung, atau metrik akurasi. Jika data belum ada, tandai: `[NEEDS USER INPUT]`, `[DATA REQUIRED]`, `[SOURCE REQUIRED]`, `[RESULT REQUIRED]`, atau `[VERIFICATION REQUIRED]`.
 
 ---
 
-## 8. ATURAN PENULISAN (WRITING RULES)
-1. **Bahasa Akademik Formal**: Menggunakan Bahasa Indonesia baku sesuai Pedoman Umum Ejaan Bahasa Indonesia (PUEBI) / EYD V.
-2. **Bukan Bahasa Promosi / AI Slop**: Hindari kalimat hiperbolis, repetitif, atau berbunga-bunga (misal: *"Di era digital yang berkembang dengan pesat bak jamur di musim hujan..."*).
-3. **Struktur Paragraf Deduktif/Induktif**: Setiap paragraf wajib memuat *Topic Sentence* (gagasan utama), dielaborasi dengan kalimat pengembang, dan didukung bukti/sitasi.
-4. **Konsistensi Istilah**: Istilah teknis asing dicetak miring (*italic*). Sekali istilah dipilih (misal: "sistem pendukung keputusan"), dilarang berganti secara serampangan.
+## 8. ATURAN DIAGRAM, GRAFIK, & SCREENSHOT
+1. Ikuti [SOP/SOP_DIAGRAM.md](SOP/SOP_DIAGRAM.md) v4.0 dan galeri acuan di `ASSETS/DIAGRAM/STANDARD_EXAMPLES/` (Use Case boundary `«subsystem»`, Chen ERD, DFD Level 0).
+2. **Ekosistem Diagram & Grafik**:
+   - Diagram teknis diprogram via `render_academic_diagrams.py` / `render_diagram.py` (`.flow.json`, `.dot`, `.d2` -> `.svg`), atau ditinjau interaktif melalui MCP `drawio`.
+   - Grafik pengujian/perangkingan dibuat via `render_charts.py` (300 DPI grayscale berarsir) khusus dari data riil.
+3. **Visual Monokrom**: Garis & teks `#000000`, latar `#FFFFFF`, tanpa warna dekoratif/gradasi/shadow.
+4. **Smart Image Sizing**: Landscape maks lebar 13.5 cm (tinggi <= 11.0 cm); Portrait maks tinggi 12.0 cm; `keep_with_next = True`. Caption di bawah tengah: **Gambar X.X** (Bold) + Judul (Reguler).
+5. **Screenshot & Contoh Skripsi**: Screenshot (`ASSETS/SCREENSHOOT/`) wajib bukti sistem riil (bukan mockup fiktif). `CONTOH_SKRIPSI/Contoh_skripsi.docx` hanya rujukan anatomi; dilarang menyalin data/kesalahan ketiknya.
 
 ---
 
-## 9. ATURAN REFERENSI (REFERENCE RULES)
-1. Seluruh sumber dicatat di [REFERENSI/index.md](file:///D:/Perkuliahan/PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/REFERENSI/index.md) dengan ID `REF-001`, `REF-002`, dst.
-2. Siklus status: `DISCOVERED` $\rightarrow$ `DOWNLOADED` $\rightarrow$ `READ` $\rightarrow$ `VERIFIED` $\rightarrow$ `USED`.
-3. Hanya sumber dengan status minimal **`VERIFIED`** yang boleh dikutip dalam naskah.
-4. Dilarang mengutip sumber sekunder (*"Smith dalam Jones"*) jika sumber primer memungkinkan ditemukan.
+## 9. ATURAN DOKUMEN WORD & LIVE EDITING NON-DESTRUKTIF (ATURAN 15 & 15A)
+1. **Master Template & Tata Letak**: Berbasis `AI_program/working/template_skripsi_almuslim.docx` — Kertas A4, margin Kiri 4 cm, Atas 4 cm, Kanan 3 cm, Bawah 3 cm; font *Times New Roman* 12 pt (Judul BAB 14 pt Bold); spasi 1.5 (naskah utama) dan 1.0 (abstrak, tabel, gambar, daftar pustaka).
+2. **Ketebalan Naskah**: Minimal **80 halaman** naskah skripsi, maksimal fleksibel sesuai kompleksitas riset.
+3. **Penomoran Halaman & Anatomi 13 Halaman Awal**: Bagian Awal Romawi kecil (`i`–`xi`) di tengah bawah (`i` tidak dicetak); Bagian Utama angka Arab (`1` dst.) di kanan atas, kecuali halaman pertama tiap BAB di tengah bawah. Urutan awal: Sampul Luar -> Sampul Dalam (`i`) -> Persetujuan (`ii`) -> Pengesahan (`iii`) -> Pernyataan Keaslian (`iv`) -> Kata Pengantar (`v`–`vi`) -> Abstrak ID (`vii`) -> Abstract EN (`viii`) -> Daftar Isi (`ix`, spasi 1.1) -> Daftar Tabel (`x`) -> Daftar Gambar (`xi`) -> BAB I (`1`).
+4. **Rumus Matematika & Tabel Akademik**: Rumus wajib dalam blok `$$...$$` (dikonversi ke Office Math/OMML terpusat). Tabel wajib model 3 garis terbuka tanpa garis vertikal, lebar kolom proporsional maks 14.0 cm (`table_styler.py`), caption di atas rata kiri tanpa titik akhir (`keep_with_next = True`).
+5. **Aturan 15A — Non-Destructive Live Word & MCP Governance**:
+   - **Bootstrap Sekali**: `build_skripsi.py --bootstrap` hanya dipakai saat `workspace/skripsi_aktif.docx` belum ada. Setelah ada, kompilasi ulang otomatis **terkunci** oleh proteksi anti-timpa.
+   - **Cek Perubahan Sebelum Edit**: Sebelum menyunting `.docx`, wajib jalankan `python AI_program/scripts/docx_sync.py diff` untuk mendeteksi editan manual mahasiswa, komentar dosen, dan *Track Changes*. Jalankan `docx_sync.py pull` bila ada perubahan manual agar `drafts/*.md` selalu sinkron.
+   - **Surgical Live Editing**: Gunakan MCP `word` (`word-mcp-live`) untuk menyunting paragraf/tabel secara langsung di Word (aktifkan *Track Changes* pada revisi bimbingan agar pengguna bisa *Accept/Reject* atau `Ctrl+Z`). Gunakan MCP `mendeley` untuk riset pustaka lokal dan MCP `drawio` untuk diagram interaktif.
+   - Setelah edit Word selesai, wajib jalankan `python AI_program/scripts/docx_sync.py snapshot` (dan `restyle_all_tables_in_docx()` bila menyisipkan tabel baru).
 
 ---
 
-## 10. ATURAN SITASI (CITATION RULES)
-1. Gaya sitasi mengikuti aturan resmi Universitas Almuslim (IEEE angka berkurung siku `[1]` atau APA nama-tahun `(Nama, Tahun)` sesuai format Word dokumen).
-2. Dilarang menempelkan sitasi sembarangan pada kalimat yang tidak relevan dengan temuan asli sumber tersebut.
-3. Setiap entri sitasi dalam naskah wajib muncul di Daftar Pustaka, dan sebaliknya (*no orphan citations*).
+## 10. QUALITY GATE, OUTPUT DISCIPLINE, & STOP CONDITIONS
+1. **10 Aspek Quality Control (`qa_audit.py` v3.0)**:
+   - `[1] CONTENT`: Selaras rumusan & tujuan di `CONTEXT_SKRIPSI.txt`.
+   - `[2] SOURCE`: Semua sitasi berstatus `VERIFIED`/`USED` di `reference_registry.yaml`.
+   - `[3] DATA`: Nol data/angka/metrik fiktif.
+   - `[4] CITATION`: Konsisten Harvard, nol IEEE `[1]`, nol *orphan citations* 2 arah.
+   - `[5] STRUCTURE`: Struktur 6 BAB Almuslim (atau 5 BAB bila dikonfigurasi) & tebal >= 80 halaman.
+   - `[6] FORMAT`: Margin 4-4-3-3, spasi 1.5, TNR, nomor halaman presisi.
+   - `[7] TERMINOLOGY`: Konsisten & istilah asing *italic*.
+   - `[8] DIAGRAM`: Monokrom bersih sesuai `SOP_DIAGRAM.md`.
+   - `[9] DOCUMENT`: Heading styles stabil, Daftar Isi/Tabel/Gambar sinkron, nol komentar/Track Changes menggantung.
+   - `[10] OUTPUT`: Bersih dari seluruh placeholder `[...]`.
+2. **Output Discipline**: Folder `OUTPUT/` hanya diisi oleh `python AI_program/scripts/release_final.py` (memblokir rilis jika QA belum `PASSED`) dengan format nama `SKRIPSI_FINAL_[NAMA]_[TAHUN].docx` & `.pdf`.
+3. **Stop & Conflict Rules**: Jika ragu mengenai formula, arahan dosen, atau data empiris belum ada: **BERHENTI**, laporkan transparan, dan minta klarifikasi. Jika `CONTOH_SKRIPSI` bertentangan dengan SOP resmi kampus, **SOP resmi menang**.
 
 ---
 
-## 11. ATURAN DATA PENELITIAN (DATA RULES: NO DATA, NO RESULT)
-1. Data primer (wawancara, kuesioner, observasi) dan data sekunder (dokumen instansi, log server) harus bersumber dari mahasiswa.
-2. Agen dilarang membuat:
-   - Angka responden fiktif.
-   - Nilai pembobotan kriteria palsu.
-   - Hasil kalkulasi algoritma yang tidak dihitung secara faktual.
-   - Nilai akurasi, presisi, recall, F1-score, atau confusion matrix fiktif.
-3. Jika data belum tersedia, tandai dengan: **`[DATA REQUIRED]`** atau **`[RESULT REQUIRED]`**.
-
----
-
-## 12. ATURAN DIAGRAM (DIAGRAM RULES: DIAGRAM-AS-CODE)
-1. Wajib mengikuti pedoman teknis di [SOP/SOP_DIAGRAM.md](file:///D:/Perkuliahan/PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/SOP/SOP_DIAGRAM.md).
-2. **Bahasa Kode Teknis Wajib**: Seluruh diagram diprogram menggunakan **Mermaid.js**, **PlantUML**, atau **Draw.io XML**.
-3. **Gaya Visual**: Monokromatik (garis hitam tipis presisi, teks hitam, latar putih bersih). Tidak menggunakan warna dekoratif, bayangan (*shadow*), atau efek 3D.
-4. **Akurasi Semantik**:
-   - ERD harus mencerminkan skema database aktual (tabel, relasi 1:N, foreign key).
-   - Use Case Diagram hanya memuat use case fungsional riil dan aktor yang tepat.
-   - Flowchart harus mematuhi standar ANSI/ISO.
-5. Diagram disimpan dalam format kode sumber (`.mmd`, `.puml`) serta file gambar vektor (`.svg`) atau PNG resolusi tinggi (min 300 DPI) di folder `ASSETS/DIAGRAM/`.
-
----
-
-## 13. ATURAN PENGGUNAAN CONTOH SKRIPSI
-1. Dokumen di [CONTOH_SKRIPSI/Contoh_skripsi.docx](file:///D:/Perkuliahan/PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/CONTOH_SKRIPSI/Contoh_skripsi.docx) adalah **contoh praktik penulisan dan struktur naskah**.
-2. **DILARANG**:
-   - Menyalin data, nama instansi, hasil pengujian, atau nama mahasiswa dari contoh skripsi ke dalam naskah penelitian pengguna.
-   - Menganggap kekeliruan ketik atau layout pada contoh skripsi sebagai aturan resmi kampus.
-
----
-
-## 14. ATURAN PENGGUNAAN SCREENSHOT
-1. Berkas screenshot ditempatkan di [ASSETS/SCREENSHOOT/](file:///D:/Perkuliahan/PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/ASSETS/SCREENSHOOT).
-2. Screenshot harus merupakan bukti fisik aplikasi/sistem riil dari mahasiswa.
-3. Agen dilarang memalsukan screenshot aplikasi atau membuat mockup fiktif lalu mengklaimnya sebagai sistem yang sudah selesai.
-4. Setiap screenshot yang masuk ke naskah wajib memiliki nomor gambar, caption resmi, dan paragraf analisis penjelas.
-
----
-
-## 15. ATURAN PEMBUATAN DOKUMEN (DOCUMENT RULES)
-1. **Basis Dokumen Wajib**: Seluruh pembuatan dokumen Word wajib menggunakan file master yang telah disiapkan di:  
-   `AI_program/working/template_skripsi_almuslim.docx`
-2. **Standar Tipografi & Tata Letak**:
-   - Kertas: A4 (210 x 297 mm), 80 gram.
-   - Margin: Kiri 4 cm, Atas 4 cm, Kanan 3 cm, Bawah 3 cm.
-   - Font: Times New Roman, ukuran 12 pt (Teks umum), 14 pt bold (Judul BAB), 10-11 pt (Isi tabel tertentu).
-   - Spasi: 2.0 (Naskah utama), 1.0 (Abstrak, kutipan langsung panjang, judul tabel/gambar, daftar pustaka).
-3. **Ketentuan Ketebalan Halaman Skripsi**:
-   - **Batas Minimal**: Wajib minimal **80 halaman (lembar)** naskah skripsi. Agent dilarang meringkas materi secara berlebihan sehingga membuat dokumen di bawah 80 lembar. Elaborasi analisis sistem, perancangan, dan pembahasan hasil harus mendalam.
-   - **Batas Maksimal**: **Bebas (fleksibel)**, disesuaikan dengan tingkat kerumitan sistem informasi, algoritma komputasi, dan kedalaman pengujian empiris.
-4. **Penomoran Halaman Otomatis**:
-   - Bagian Awal (Halaman judul hingga Daftar Lampiran): Angka Romawi kecil (`i, ii, iii, ...`) di tengah bawah.
-   - Bagian Utama & Akhir (BAB I s.d. BAB V & Lampiran): Angka Arab (`1, 2, 3, ...`) di kanan atas, **KECUALI** halaman pertama setiap BAB berada di tengah bawah.
-
----
-
-## 16. ATURAN OUTPUT (OUTPUT DISCIPLINE)
-1. Folder [OUTPUT/](file:///D:/Perkuliahan/PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/OUTPUT) hanya memuat produk naskah final.
-2. Dilarang menempatkan file draf sementara seperti `draft.docx`, `test.docx`, atau file debug di folder `OUTPUT/`.
-3. Penamaan file final harus profesional dan konsisten: `SKRIPSI_FINAL_[NAMA]_[TAHUN].docx`.
-
----
-
-## 17. QUALITY CONTROL & MASTER QUALITY GATE
-Sebelum pekerjaan dinyatakan tuntas, AI Agent **WAJIB** mengevaluasi 10 aspek QC berikut:
-
-```text
-[1]  CONTENT     : Kesesuaian argumen dengan rumusan masalah dan tujuan di CONTEXT_SKRIPSI.txt.
-[2]  SOURCE      : Seluruh kutipan memiliki sumber valid di REFERENSI/index.md berstatus VERIFIED.
-[3]  DATA        : Tidak ada data angka, statistik, atau pengujian fiktif.
-[4]  CITATION    : Format sitasi konsisten dan terhubung ke Daftar Pustaka.
-[5]  STRUCTURE   : Struktur BAB dan subbab sesuai SOP Almuslim, serta ketebalan naskah memenuhi syarat minimal 80 halaman (maksimal bebas sesuai kerumitan).
-[6]  FORMAT      : Margin (4-4-3-3), spasi 2.0, jenis font, & nomor halaman presisi.
-[7]  TERMINOLOGY : Konsistensi penggunaan istilah teknis informatika (italic untuk istilah asing).
-[8]  DIAGRAM     : Diagram monokromatik, rapi, dan sesuai arsitektur riil (SOP_DIAGRAM.md).
-[9]  DOCUMENT    : Heading styles Word stabil, daftar isi & gambar otomatis.
-[10] OUTPUT      : Bersih dari placeholder [NEEDS USER INPUT] dan catatan debug.
-```
-
----
-
-## 18. LARANGAN HALUSINASI (NO HALLUCINATION)
-Agen dilarang menyajikan opini atau tebakan model seolah-olah itu adalah fakta empiris atau teori baku yang diakui.
-
----
-
-## 19. LARANGAN SUMBER FIKTIF (NO FABRICATED SOURCE)
-Dilarang menciptakan sitasi, jurnal, atau buku palsu untuk membuat naskah terlihat berbobot. Jika referensi tidak ada, cari sumber resmi atau hentikan penulisan klaim tersebut.
-
----
-
-## 20. LARANGAN DATA FIKTIF (NO FABRICATED DATA)
-Dilarang mengisi nilai matriks perbandingan, nilai kriteria, data training/testing, atau skor kepuasan pengguna tanpa data asli dari mahasiswa.
-
----
-
-## 21. LARANGAN MENGUBAH KEPUTUSAN AKADEMIK
-Keputusan dosen pembimbing, judul yang disetujui, rumusan masalah inti, dan metode yang telah dikunci pada [CONTEXT_SKRIPSI.txt](file:///D:/Perkuliahan/PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/CONTEXT_SKRIPSI.txt) **BERSTATUS LOCKED**. Agen tidak boleh merombak substansi tersebut tanpa persetujuan eksplisit.
-
----
-
-## 22. ATURAN KETIKA INFORMASI TIDAK TERSEDIA
-Jika informasi yang dibutuhkan untuk menulis atau merancang belum ada:
-- **JANGAN MENEBAK.**
-- **JANGAN MENGISI DENGAN ASUMSI.**
-- Berikan label penanda:
-  - `[NEEDS USER INPUT]` : Untuk parameter/identitas yang harus diisi mahasiswa.
-  - `[DATA REQUIRED]`     : Untuk data penelitian mentah yang belum diserahkan.
-  - `[SOURCE REQUIRED]`   : Untuk literatur pendukung yang belum diverifikasi.
-  - `[VERIFICATION REQUIRED]` : Untuk data yang masih diragukan kesahihannya.
-
----
-
-## 23. ATURAN KETIKA TERDAPAT KONFLIK INFORMASI
-1. Rujuk hierarki aturan (Level 1 s.d. Level 6 pada Bagian 5).
-2. Jika konflik terjadi antara contoh skripsi dengan SOP resmi kampus, pedoman SOP resmi kampus yang menang.
-3. Laporkan pertentangan tersebut secara transparan kepada pengguna.
-
----
-
-## 24. ATURAN KETIKA AGENT TIDAK YAKIN (STOP CONDITIONS)
-Jika AI Agent menghadapi ketidakpastian tinggi mengenai arah metodologi, formula algoritma, atau interpretasi hasil:
-- **BERHENTI (STOP).**
-- Jelaskan ketidakpastian tersebut secara objektif kepada mahasiswa.
-- Minta klarifikasi atau dokumen pendukung dari dosen/kampus.
-
----
-
-## 25. WORKFLOW FINALISASI (FINALIZATION WORKFLOW)
-Proses finalisasi naskah skripsi dilakukan melalui tahapan:
-1. Pemeriksaan naskah mentah terhadap seluruh checklist SOP.
-2. Penataan tata letak, nomor halaman, dan cross-reference menggunakan template di `AI_program/working/template_skripsi_almuslim.docx`.
-3. Verifikasi final seluruh gambar, tabel, dan diagram teknis.
-4. Audit anti-plagiarisme dan pengecekan kebocoran teks debug/placeholder.
-5. Ekspor dokumen ke format docx & pdf akhir di folder `OUTPUT/`.
-6. Penyerahan kepada mahasiswa untuk peninjauan dan persetujuan akhir sebelum diserahkan ke Dosen Pembimbing.
+## 11. KEBIJAKAN PENGGUNAAN PYTHON (12 PRINSIP TOOLING)
+1. **Cek Lingkungan**: Pastikan interpreter, pustaka (`python-docx`, `pyyaml`, `pymupdf`, `pillow`, `matplotlib`, `pywin32`), dan MCP tersedia sebelum eksekusi.
+2. **Pustaka Baku**: Gunakan pustaka resmi, hindari parser biner kustom jika sudah ada modul standar.
+3. **Efisiensi Alat**: Gunakan tool file native Antigravity untuk membaca/mengedit file teks biasa.
+4. **Manipulasi Word Terstruktur**: Gunakan `python-docx` + `table_styler.py` untuk bootstrap/styling, dan MCP `word` untuk live editing.
+5. **Analisis Faktual**: Gunakan `pandas`/`matplotlib` (`render_charts.py`) hanya pada data riil mahasiswa.
+6. **Kerapian Kode**: Jaga kode Python bersih dari error sintaks/variabel tak terdefinisi.
+7. **Pengujian (`unittest`)**: Jalankan `python -m unittest discover -s AI_program/tests` setelah modifikasi skrip inti.
+8. **Validasi Fisik Berkas**: Pastikan file `.docx`/`.pdf`/`.svg` benar-benar ada dan tidak kosong di disk sebelum melaporkannya.
+9. **Isolasi Environment**: Pasang tool MCP Python terisolasi via `uv tool install`, bukan mengotori site-packages global.
+10. **Anti-Destruktif**: Dilarang menimpa `.docx` aktif atau `drafts/` tanpa backup snapshot terlebih dahulu (`docx_sync.py`).
+11. **Disiplin Artefak**: Simpan cache & log sementara hanya di `AI_program/temp/` atau `AI_program/logs/`, bukan di root/`OUTPUT/`.
+12. **Transparansi Error**: Laporkan kegagalan eksekusi skrip, error COM Word, atau ketiadaan pustaka secara jujur.

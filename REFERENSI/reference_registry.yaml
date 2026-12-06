@@ -1,0 +1,33 @@
+# REFERENCE REGISTRY (SINGLE SOURCE OF TRUTH - YAML FORMAT)
+# Siklus Status: DISCOVERED -> DOWNLOADED -> READ -> VERIFIED -> USED (atau REJECTED)
+# Jalankan: python AI_program/scripts/sync_references.py sync
+#
+# Contoh skema entri referensi:
+# references:
+#   - id: "REF-001"
+#     cite_key: "turban2007"
+#     title: "Decision Support Systems and Intelligent Systems"
+#     authors:
+#       - "Efraim Turban"
+#       - "Jay E. Aronson"
+#       - "Ting-Peng Liang"
+#     year: 2007
+#     type: "buku"            # jurnal | buku | prosiding | laporan_resmi | skripsi_tesis
+#     journal: ""
+#     volume: ""
+#     issue: ""
+#     pages: ""
+#     edition: "7th ed."
+#     city: "New Jersey"
+#     publisher: "Pearson Prentice Hall"
+#     doi: ""
+#     url: ""
+#     pdf_path: "REFERENSI/pdf/buku/REF-001_turban_2007.pdf"
+#     verified_online: false
+#     verified_date: ""
+#     verified_by: ""
+#     status: "DISCOVERED"
+#     cited_in: []
+#     key_findings: "Definisi sistem pendukung keputusan dan komponen basis model."
+
+references: []

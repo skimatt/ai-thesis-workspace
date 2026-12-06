@@ -1,15 +1,15 @@
 # INDEKS DAN PEMETAAN SOP WORKSPACE SKRIPSI
 
-Dokumen ini menjadi direktori induk pemetaan SOP operasional di dalam workspace `PEDOMAN_PENULISAN_SKRIPSI_INFORMATIKA/SOP/`.
+Dokumen ini menjadi direktori induk pemetaan SOP operasional di dalam workspace `PEDOMAN_SKIPSI_AGENTS/SOP/`. Panduan teknis per-mode kerja Antigravity juga tersedia pada `.agents/skills/*/SKILL.md`.
 
 Setiap AI Agent yang mencari aturan tertentu dapat langsung merujuk pada file terkait di bawah ini:
 
 | Nama Konsep SOP | File Implementasi di `SOP/` | Deskripsi & Ruang Lingkup |
 |---|---|---|
 | **SOP_PENULISAN** | [AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md](AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md) | Struktur naskah skripsi dari BAB I hingga BAB V, cara penyusunan paragraf, alur logika, dan kaidah kebahasaan akademik. |
-| **SOP_FORMAT** | [AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md](AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md) | Aturan margin (4-4-3-3), jenis font (Times New Roman), spasi 2.0 / 1.5 / 1.0, penomoran halaman (romawi & arab), format tabel, gambar, rumus matematika, dan Word heading styles. |
+| **SOP_FORMAT** | [AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md](AI_AGENTS_SOP_PEDOMAN_SKRIPSI_ALMUSLIM.md) | Aturan margin (4-4-3-3), jenis font (Times New Roman), spasi 1.5 (naskah utama) / 1.0 (abstrak, tabel, gambar, daftar pustaka), penomoran halaman (romawi & arab), format tabel, gambar, rumus matematika, dan Word heading styles. |
 | **SOP_AI_INTEGRITY** | [AI_AGENTS_WRITING_INTEGRITY_HUMAN_AUTHORED_SOP.md](AI_AGENTS_WRITING_INTEGRITY_HUMAN_AUTHORED_SOP.md) | Integritas akademik mahasiswa, pencegahan fabrikasi data/sitasi, kepatuhan Permendikbudristek No. 39/2021, batasan bantuan AI, dan prinsip human-authored. |
-| **SOP_DIAGRAM** | [SOP_DIAGRAM.md](SOP_DIAGRAM.md) | Standar perancangan ERD, UML (Use Case, Activity, Sequence, Class), Flowchart, System Architecture dengan gaya visual monokrom bersih, presisi, dan berbasis bukti struktur teknis nyata. |
+| **SOP_DIAGRAM** | [SOP_DIAGRAM.md](SOP_DIAGRAM.md) | Standar perancangan ERD, UML, DFD, Flowchart, & Arsitektur berbasis Auto-SVG Engine (React Flow + Dagre/ELK.js, Graphviz `.dot`, D2 `.d2`) monokrom bersih & presisi. |
 | **SOP_REFERENSI** | [SOP_REFERENSI.md](SOP_REFERENSI.md) | Tata cara pencatatan literatur ke `REFERENSI/index.md`, pemberian ID `REF-xxx`, verifikasi DOI/URL, dan siklus status `DISCOVERED` hingga `USED`. |
 
 ---

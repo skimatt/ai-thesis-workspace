@@ -1,456 +1,242 @@
 # SOP PEMBUATAN DIAGRAM TEKNIS SKRIPSI INFORMATIKA
-## STANDARISASI DIAGRAM-AS-CODE (MERMAID, PLANTUML, DRAW.IO) & VISUAL ZERO-DEFECT
+## STANDARISASI AUTO-SVG ENGINE (REACT FLOW + DAGRE/ELK.JS, GRAPHVIZ, D2) & VISUAL ZERO-DEFECT
 
-**Document ID:** SOP-DIAGRAM-002  
-**Version:** 2.0 (Enhanced Technical Specification)  
+**Document ID:** SOP-DIAGRAM-004  
+**Version:** 4.0 (Auto-SVG Vector Pipeline & Multi-Layout Engine)  
 **Status:** MANDATORY & STRICT ENFORCEMENT  
-**Scope:** Seluruh AI Agent dan pembuatan diagram sistem, ERD, UML, flowchart, dan arsitektur pada naskah skripsi.  
+**Scope:** Seluruh AI Agent dan pembuatan diagram sistem, ERD, UML, DFD, flowchart, dan arsitektur pada naskah skripsi Informatika.  
 
 ---
 
-## 1. TUJUAN DAN PRINSIP UTAMA
-File ini menetapkan standar teknis pembuatan diagram skripsi informatika agar **bebas cacat sintaks (*zero-defect*)**, **terbaca sempurna saat dicetak monokrom**, dan **merefleksikan sistem nyata tanpa komponen fiktif**.
+## 1. TUJUAN DAN 5 PRINSIP UTAMA
+
+SOP ini menetapkan standar teknis dan visual pembuatan diagram skripsi informatika agar **bebas cacat sintaks (*zero-defect*)**, **terbaca sempurna saat dicetak monokrom**, **ditata otomatis tanpa garis saling tumpang tindih**, **dirender langsung ke format vektor SVG murni (`.svg`)**, dan **merefleksikan sistem nyata tanpa komponen fiktif**.
 
 ```text
-+--------------------------------------------------------------------------+
-| 1. ACCURATE   : Wajib sesuai arsitektur code dan database faktual.       |
-| 2. MONOCHROME : Garis hitam solid, teks hitam, latar dan isi putih murni.|
-| 3. CODE-BASED : Dibuat menggunakan sintaks teknis resmi (Mermaid/PlantUML|
-|                 /Draw.io XML) yang dapat di-compile tanpa error.         |
-| 4. NO SHADOW  : Bebas warna gradasi, bayangan (shadow), glow, dan 3D.    |
-| 5. ACADEMIC   : Tipografi Times New Roman, ukuran proporsional (10-12 pt)|
-|                 dan lebar maksimal 14 cm (pas di margin Word 4-4-3-3).   |
-+--------------------------------------------------------------------------+
++-----------------------------------------------------------------------------------------+
+| 1. ACCURATE    : Wajib sesuai arsitektur kode, basis data, dan modul faktual sistem.   |
+| 2. MONOCHROME  : Garis hitam solid (#000000), teks hitam, latar dan bidang putih murni. |
+| 3. AUTO-SVG    : Diprogram berbasis React Flow + Dagre/ELK.js (.flow.json), Graphviz   |
+|                  (.dot), atau D2 (.d2) lalu dirender otomatis menjadi vektor SVG.      |
+| 4. NO SHADOW   : Dilarang menggunakan warna dekoratif/gradasi, bayangan (shadow), 3D.   |
+| 5. ACADEMIC    : Tipografi Times New Roman, ukuran proporsional (10-12 pt), caption di  |
+|                  bawah tengah, lebar maksimal 13.5 cm (pas di margin Word 4-4-3-3 cm).  |
++-----------------------------------------------------------------------------------------+
 ```
 
 ---
 
-## 2. STANDAR BAHASA TEKNIS PEMROGRAMAN DIAGRAM (*DIAGRAM-AS-CODE*)
+## 2. GALERI ACUAN STANDAR VISUAL RESMI (OFFICIAL BENCHMARK GALLERY)
 
-AI Agent **WAJIB** menggunakan salah satu dari 3 bahasa teknis berikut saat memprogram diagram:
-
-1. **Mermaid.js (`mermaid`)**: Bahasa standar utama untuk preview langsung di Markdown, chat, dan diekspor ke SVG/PNG.
-2. **PlantUML (`puml`)**: Standar formal rekayasa perangkat lunak internasional untuk pemodelan UML kompleks.
-3. **Draw.io XML / Draw.io CSV**: Format visual interaktif jika pengguna memerlukan pengeditan manual via aplikasi desktop Draw.io.
-
----
-
-## 3. KONFIGURASI TEMA MONOKROM BAKU (*ZERO-DEFECT PALETTE*)
-
-### 3.1 Direktif Wajib Mermaid.js
-Setiap kode Mermaid **WAJIB** diawali dengan direktif tema monokrom berikut:
+Setiap diagram yang dirancang oleh AI Agent **WAJIB MENYESUAIKAN DIRI** dengan 4 contoh standar visual resmi yang tersimpan di direktori `ASSETS/DIAGRAM/STANDARD_EXAMPLES/`:
 
 ```text
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'primaryColor': '#ffffff',
-    'primaryTextColor': '#000000',
-    'primaryBorderColor': '#000000',
-    'lineColor': '#000000',
-    'secondaryColor': '#ffffff',
-    'tertiaryColor': '#ffffff',
-    'fontFamily': 'Times New Roman, serif',
-    'fontSize': '12px'
-  }
-}}%%
+ASSETS/DIAGRAM/STANDARD_EXAMPLES/
+├── 01_contoh_use_case_diagram.png       <- Standar Visual UML: Use Case Diagram & System Boundary
+├── 02_simbol_erd_chen_notation.png      <- Standar Simbol ERD Notasi Peter Chen Akademik
+├── 03_contoh_erd_akademik.png           <- Standar Contoh ERD Akademik Lengkap & Kardinalitas
+└── 04_contoh_dfd_level_0_konteks.png    <- Standar Visual DFD: Diagram Konteks / Level 0
 ```
 
-### 3.2 Direktif Wajib PlantUML
-Setiap diagram PlantUML **WAJIB** menyertakan parameter `skinparam` monokrom tanpa bayangan:
-
-```plantuml
-@startuml
-skinparam monochrome true
-skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
-skinparam defaultFontSize 12
-skinparam backgroundColor #FFFFFF
-skinparam ArrowColor #000000
-skinparam BorderColor #000000
-skinparam BoxPadding 10
-skinparam ParticipantPadding 15
-skinparam RoundCorner 0
-@enduml
-```
+### 2.1 Ringkasan Bedah Visual Contoh Resmi
+1. **Use Case Diagram (`01_contoh_use_case_diagram.png`)**:
+   - Kotak pembatas sistem (*System Boundary*) persegi panjang dengan judul `«subsystem» [Nama Sistem]` di sudut kiri atas.
+   - Aktor berbentuk *stick-figure* manusia monokrom di luar kotak boundary (kiri & kanan).
+   - Use case berbentuk elips horizontal tersusun vertikal di dalam kotak boundary.
+   - Garis asosiasi solid lurus tanpa panah; relasi `<<include>>`/`<<extend>>` berupa garis putus-putus berpanah terbuka.
+2. **ERD Notasi Peter Chen (`02_simbol_erd_chen_notation.png` & `03_contoh_erd_akademik.png`)**:
+   - **Entitas Kuat**: Persegi panjang garis tunggal; **Entitas Lemah**: Persegi panjang garis ganda.
+   - **Relasi**: Belah ketupat (*diamond*) garis tunggal; **Relasi Identifikasi**: Belah ketupat garis ganda.
+   - **Atribut**: Elips garis tunggal; **Primary Key**: Elips dengan teks bergaris bawah (*underline*); **Multivalue**: Elips ganda; **Derivatif**: Elips putus-putus.
+   - **Kardinalitas**: Label eksplisit `1`, `N`, atau `M` pada garis penghubung entitas dan relasi.
+3. **DFD Level 0 / Diagram Konteks (`04_contoh_dfd_level_0_konteks.png`)**:
+   - Lingkaran proses tunggal di tengah bertuliskan nama sistem secara lengkap.
+   - Entitas eksternal berupa persegi panjang berlabel HURUF KAPITAL TEBAL.
+   - Panah aliran data terarah berlabel dokumen/informasi spesifik (dilarang panah tanpa label).
 
 ---
 
-## 4. TEMPLATE SINTAKS BAKU PER JENIS DIAGRAM SKRIPSI
+## 3. EKOSISTEM ENGINE AUTO-SVG (`AI_program/diagram_engine/`)
 
-### 4.1 Flowchart / Diagram Alir Algoritma (Standar ANSI/ISO)
-Flowchart digunakan untuk menjelaskan alur sistem atau tahapan kalkulasi metode/algoritma di BAB III dan BAB IV.
+Seluruh diagram diprogram berbasis kode dan dirender otomatis ke **`.svg`** melalui Node.js engine `AI_program/diagram_engine/render.mjs` atau CLI Python `AI_program/scripts/render_diagram.py`:
 
-* **Simbol Standar:**
-  - Oval / Rounded: Terminator (Mulai / Selesai)
-  - Persegi Panjang: Proses Komputasi
-  - Belah Ketupat: Keputusan / Percabangan (*Decision*)
-  - Jajar Genjang: Input / Output Data
+| Engine | Ekstensi Sumber | Teknologi Layout | Keunggulan & Kegunaan Utama |
+|---|---|---|---|
+| **React Flow + ELK.js / Dagre** | `.flow.json` / `.diagram.json` | `elkjs` (ortogonal/hierarkis) & `@dagrejs/dagre` + `@xyflow/react` | Use Case Diagram (`«subsystem»` + stick-figure), Flowchart ANSI/ISO, DFD Level 1, Arsitektur Sistem, plus ekspor preview interaktif HTML React Flow. |
+| **Graphviz** | `.dot` / `.gv` | `@viz-js/viz` (WASM offline) atau native `dot` CLI | ERD Notasi Peter Chen (entitas kotak, relasi diamond, PK underline), DFD Konteks Level 0, graf ketergantungan kompleks. |
+| **D2** | `.d2` | `d2` CLI (`--layout=elk` / `--layout=dagre`) | Arsitektur sistem modern, DFD, dan diagram blok berbasis teks deklaratif (jika CLI `d2` terpasang pada sistem). |
 
-* **Kode Mermaid Baku:**
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryTextColor': '#000000', 'primaryBorderColor': '#000000', 'lineColor': '#000000'}}}%%
-flowchart TD
-    A(["Mulai"]) --> B[/"Input Data Kriteria & Bobot"/]
-    B --> C["Normalisasi Matriks Keputusan"]
-    C --> D{"Apakah Data Lengkap?"}
-    D -- "Tidak" --> E["Tampilkan Notifikasi Error"]
-    E --> B
-    D -- "Ya" --> F["Hitung Vektor Preferensi (Metode WP)"]
-    F --> G["Perangkingan Nilai Alternatif"]
-    G --> H[/"Output Laporan Perangkingan"/]
-    H --> I(["Selesai"])
+### 3.1 Perintah Otomatis Render ke SVG
+```powershell
+# Render satu berkas sumber (.flow.json, .dot, .gv, atau .d2) ke .svg otomatis
+python AI_program/scripts/render_diagram.py ASSETS/DIAGRAM/use_case_sistem.flow.json
 
-    style A stroke:#000,fill:#fff,stroke-width:1.5px;
-    style B stroke:#000,fill:#fff,stroke-width:1.5px;
-    style C stroke:#000,fill:#fff,stroke-width:1.5px;
-    style D stroke:#000,fill:#fff,stroke-width:1.5px;
-    style E stroke:#000,fill:#fff,stroke-width:1.5px;
-    style F stroke:#000,fill:#fff,stroke-width:1.5px;
-    style G stroke:#000,fill:#fff,stroke-width:1.5px;
-    style H stroke:#000,fill:#fff,stroke-width:1.5px;
-    style I stroke:#000,fill:#fff,stroke-width:1.5px;
+# Render dengan pilihan layout spesifik (elk atau dagre) + HTML preview React Flow
+python AI_program/scripts/render_diagram.py ASSETS/DIAGRAM/flowchart_wp.flow.json --layout=dagre --reactflow-html=AI_program/temp/preview_flowchart.html
+
+# Render Graphviz (.dot) -> .svg otomatis (offline via @viz-js/viz WASM atau native dot)
+python AI_program/scripts/render_diagram.py ASSETS/DIAGRAM/erd_sistem.dot
+
+# Batch render SEMUA diagram di ASSETS/DIAGRAM/ menjadi .svg terbaru
+python AI_program/scripts/render_diagram.py --all
 ```
+
+### 3.2 Integrasi Otomatis SVG ke Word (`build_skripsi.py`), Grafik Ilmiah (`render_charts.py`), & Draw.io MCP
+1. Pada berkas draf Markdown (`drafts/*.md`), referensikan langsung file `.svg`:
+   ```markdown
+   ![Gambar 3.1 Diagram Konteks Sistem](ASSETS/DIAGRAM/diagram_konteks.svg)
+   ```
+2. Saat `AI_program/scripts/build_skripsi.py` berjalan, setiap gambar `.svg` akan otomatis dikonversi secara lokal (100% offline) via PyMuPDF (`fitz`) menjadi PNG resolusi tinggi (300 DPI) di `AI_program/temp/svg_cache/` dan disisipkan ke dokumen Word dengan *Smart Image Sizing*.
+3. API Python `AI_program/scripts/render_academic_diagrams.py` mendukung: `render_use_case_diagram`, `render_chen_erd`, `render_dfd_context`, `render_dfd_level_1`, `render_activity_swimlane`, `render_flowchart`, dan `render_system_architecture`.
+4. Untuk grafik hasil evaluasi dan perangkingan pada BAB IV/V, gunakan `AI_program/scripts/render_charts.py` (300 DPI grayscale berarsir) khusus dari data empiris riil mahasiswa. Untuk peninjauan diagram interaktif di editor Draw.io, gunakan MCP `drawio` (`@drawio/mcp`).
 
 ---
 
-### 4.2 Use Case Diagram (UML)
-Menggambarkan interaksi fungsional antara aktor dengan sistem di BAB III.
+## 4. TEMPLATE SINTAKS BAKU PER JENIS DIAGRAM
 
-* **Aturan Kritis:**
-  - Aktor **selalu berada di luar** *System Boundary*.
-  - Nama use case diawali kata kerja tindakan (contoh: *Mengelola Data*, *Melakukan Penilaian*).
-  - Relasi `<<include>>` untuk fungsi wajib, `<<extend>>` untuk fungsi opsional/kondisional.
+### 4.1 Use Case Diagram — React Flow + ELK.js (`.flow.json` -> `.svg`)
+```json
+{
+  "title": "Use Case Diagram Sistem Pendukung Keputusan",
+  "diagramType": "usecase",
+  "layout": "elk",
+  "direction": "LR",
+  "groups": [
+    {
+      "id": "sys",
+      "label": "«subsystem»\nSistem Pendukung Keputusan",
+      "direction": "TB"
+    }
+  ],
+  "nodes": [
+    { "id": "admin", "label": "Administrator", "shape": "actor" },
+    { "id": "pimpinan", "label": "Pimpinan", "shape": "actor" },
+    { "id": "uc1", "label": "Login Sistem", "shape": "usecase", "group": "sys" },
+    { "id": "uc2", "label": "Kelola Kriteria & Bobot", "shape": "usecase", "group": "sys" },
+    { "id": "uc3", "label": "Proses Hitung Algoritma", "shape": "usecase", "group": "sys" },
+    { "id": "uc4", "label": "Cetak Laporan Rekomendasi", "shape": "usecase", "group": "sys" }
+  ],
+  "edges": [
+    { "source": "admin", "target": "uc1", "arrow": "none" },
+    { "source": "admin", "target": "uc2", "arrow": "none" },
+    { "source": "admin", "target": "uc3", "arrow": "none" },
+    { "source": "uc1", "target": "pimpinan", "arrow": "none" },
+    { "source": "uc4", "target": "pimpinan", "arrow": "none" }
+  ]
+}
+```
 
-* **Kode PlantUML Baku:**
-```plantuml
-@startuml
-skinparam monochrome true
-skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
-left to right direction
+### 4.2 ERD Notasi Peter Chen — Graphviz (`.dot` -> `.svg`)
+```dot
+graph ChenERD {
+  graph [bgcolor="#FFFFFF", fontname="Times New Roman", pad="0.3", ranksep="0.55", nodesep="0.4", splines=true];
+  node [fontname="Times New Roman", fontsize=11, color="#000000", fillcolor="#FFFFFF", style="filled", penwidth=1.4];
+  edge [fontname="Times New Roman", fontsize=10, color="#000000", penwidth=1.2];
 
-actor "Administrator" as Admin
-actor "Pimpinan / Kepala" as Pimpinan
+  // Entitas (Kotak)
+  E_mahasiswa [label="mahasiswa", shape=box, penwidth=1.6];
+  E_dosen     [label="dosen", shape=box, penwidth=1.6];
 
-rectangle "Sistem Pendukung Keputusan Rekrutmen" {
-    usecase "Login Sistem" as UC_Login
-    usecase "Kelola Kriteria & Bobot" as UC_Kriteria
-    usecase "Input Data Pelamar" as UC_Pelamar
-    usecase "Proses Penilaian (Algoritma)" as UC_Hitung
-    usecase "Verifikasi Hasil Seleksi" as UC_Verifikasi
-    usecase "Cetak Laporan Perangkingan" as UC_Laporan
+  // Atribut (Elips, PK bergaris bawah)
+  A_nim  [label=<<u><b>nim</b></u>>, shape=ellipse];
+  A_nama [label="nama_mhs", shape=ellipse];
+  A_nip  [label=<<u><b>nip</b></u>>, shape=ellipse];
+
+  E_mahasiswa -- A_nim;
+  E_mahasiswa -- A_nama;
+  E_dosen -- A_nip;
+
+  // Relasi (Belah Ketupat) & Kardinalitas
+  R_bimbing [label="membimbing", shape=diamond, penwidth=1.5];
+  E_dosen -- R_bimbing [label=" 1 "];
+  R_bimbing -- E_mahasiswa [label=" N "];
+}
+```
+
+### 4.3 DFD Level 0 / Diagram Konteks — Graphviz (`.dot` -> `.svg`) atau D2 (`.d2` -> `.svg`)
+
+**Contoh Graphviz (`.dot`):**
+```dot
+digraph DFDKonteks {
+  graph [rankdir=LR, bgcolor="#FFFFFF", fontname="Times New Roman", pad="0.3", ranksep="1.2", nodesep="0.6"];
+  node [fontname="Times New Roman", fontsize=11, color="#000000", fillcolor="#FFFFFF", style="filled"];
+  edge [fontname="Times New Roman", fontsize=10, color="#000000", penwidth=1.2, arrowsize=0.8];
+
+  PROSES [label="Sistem Informasi\nPendukung Keputusan", shape=circle, penwidth=2.0, width=1.8];
+  ADMIN  [label="ADMIN", shape=box, penwidth=1.6];
+  PIMPINAN [label="PIMPINAN", shape=box, penwidth=1.6];
+
+  ADMIN -> PROSES [label=" Data Kriteria & Alternatif "];
+  PROSES -> ADMIN [label=" Informasi Hasil Perhitungan "];
+  PROSES -> PIMPINAN [label=" Laporan Rekomendasi "];
+  PIMPINAN -> PROSES [label=" Verifikasi Keputusan "];
+}
+```
+
+**Contoh D2 (`.d2` — menggunakan layout ELK/Dagre):**
+```d2
+direction: right
+
+ADMIN: "ADMIN" {
+  shape: rectangle
+  style: { fill: "#ffffff"; stroke: "#000000"; font-color: "#000000" }
+}
+PROSES: "Sistem Informasi\nPendukung Keputusan" {
+  shape: circle
+  style: { fill: "#ffffff"; stroke: "#000000"; font-color: "#000000"; stroke-width: 2 }
+}
+PIMPINAN: "PIMPINAN" {
+  shape: rectangle
+  style: { fill: "#ffffff"; stroke: "#000000"; font-color: "#000000" }
 }
 
-Admin --> UC_Login
-Admin --> UC_Kriteria
-Admin --> UC_Pelamar
-Admin --> UC_Hitung
-Admin --> UC_Laporan
-
-Pimpinan --> UC_Login
-Pimpinan --> UC_Verifikasi
-Pimpinan --> UC_Laporan
-
-UC_Hitung ..> UC_Login : <<include>>
-UC_Laporan ..> UC_Hitung : <<include>>
-@enduml
+ADMIN -> PROSES: "Data Kriteria & Alternatif"
+PROSES -> ADMIN: "Informasi Hasil Perhitungan"
+PROSES -> PIMPINAN: "Laporan Rekomendasi"
+PIMPINAN -> PROSES: "Verifikasi Keputusan"
 ```
 
-* **Kode Mermaid Baku:**
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryTextColor': '#000000', 'primaryBorderColor': '#000000', 'lineColor': '#000000'}}}%%
-flowchart LR
-    subgraph AktorPengguna ["Aktor"]
-        Admin(("Administrator"))
-        Pimpinan(("Pimpinan"))
-    end
+### 4.4 Flowchart Algoritma ANSI/ISO — React Flow + Dagre/ELK.js (`.flow.json` -> `.svg`)
+Shape standar ANSI/ISO yang didukung: `terminator` (Mulai/Selesai), `io` (Jajar Genjang Input/Output), `process` (Persegi Panjang Proses), `decision` (Belah Ketupat Keputusan), `database` (Silinder Basis Data), `datastore` (Garis Ganda Terbuka DFD).
 
-    subgraph BatasSistem ["Sistem Pendukung Keputusan"]
-        UC1(["Login Sistem"])
-        UC2(["Kelola Data Kriteria"])
-        UC3(["Input Data Alternatif"])
-        UC4(["Proses Perhitungan"])
-        UC5(["Lihat & Cetak Laporan"])
-    end
-
-    Admin --- UC1
-    Admin --- UC2
-    Admin --- UC3
-    Admin --- UC4
-    Admin --- UC5
-    Pimpinan --- UC1
-    Pimpinan --- UC5
-
-    UC4 -.->|"<<include>>"| UC1
-    UC5 -.->|"<<include>>"| UC4
-```
-
----
-
-### 4.3 Activity Diagram (UML)
-Menjelaskan alur aktivitas proses bisnis secara runtut antara aktor dan sistem (dengan swimlane).
-
-* **Kode PlantUML Baku (Dengan Swimlane):**
-```plantuml
-@startuml
-skinparam monochrome true
-skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
-
-|Pengguna|
-start
-:Mengisi formulir penilaian;
-:Menekan tombol simpan & hitung;
-
-|Sistem|
-:Menerima data nilai alternatif;
-if (Apakah data lengkap?) then (Ya)
-  :Mengambil bobot kriteria dari database;
-  :Melakukan kalkulasi vektor normalisasi;
-  :Menghitung nilai preferensi akhir;
-  :Menyimpan hasil perangkingan ke database;
-  |Pengguna|
-  :Melihat hasil perangkingan di layar;
-  stop
-else (Tidak)
-  |Sistem|
-  :Menampilkan pesan validasi gagal;
-  |Pengguna|
-  :Memperbaiki data input;
-  stop
-endif
-@enduml
-```
-
----
-
-### 4.4 Sequence Diagram (UML)
-Menjelaskan pertukaran pesan antar-objek/komponen berdasarkan urutan waktu.
-
-* **Kode Mermaid Baku:**
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryTextColor': '#000000', 'primaryBorderColor': '#000000', 'lineColor': '#000000'}}}%%
-sequenceDiagram
-    autonumber
-    actor Pengguna as Admin
-    participant UI as Interface Penilaian
-    participant Ctr as Controller SPK
-    participant Alg as Engine Algoritma
-    participant DB as Basis Data (MySQL)
-
-    Pengguna->>UI: Input nilai kriteria alternatif
-    UI->>Ctr: Kirim request prosesData(input)
-    activate Ctr
-    Ctr->>DB: Query bobot kriteria & data alternatif
-    DB-->>Ctr: Return recordset data
-    Ctr->>Alg: Eksekusi hitungPreferensi(data, bobot)
-    activate Alg
-    Alg-->>Ctr: Return matriks ranking terurut
-    deactivate Alg
-    Ctr->>DB: Simpan hasil ranking
-    Ctr-->>UI: Tampilkan tabel perankingan
-    deactivate Ctr
-    UI-->>Pengguna: Tampilan hasil seleksi siap cetak
-```
-
----
-
-### 4.5 Entity-Relationship Diagram (ERD / Relasi Tabel Basis Data)
-ERD wajib menggambarkan skema database aktual sesuai migration atau SQL script.
-
-* **Aturan Kritis:**
-  - Cantumkan nama tabel, primary key (`PK`), foreign key (`FK`), serta tipe data.
-  - Kardinalitas relasi menggunakan notasi *Crow's Foot*:
-    - `||--||` : One-to-One
-    - `||--o{` : One-to-Many
-    - `}|--o{` : Many-to-Many (wajib dipecah lewat tabel asosiasi)
-
-* **Kode Mermaid Baku:**
-```mermaid
-erDiagram
-    PENGGUNA ||--o{ LOG_AKTIVITAS : "melakukan"
-    PENGGUNA {
-        int id_pengguna PK
-        string nama_lengkap
-        string username
-        string password
-        string peran
-    }
-
-    KRITERIA ||--o{ DETAIL_PENILAIAN : "menjadi acuan"
-    KRITERIA {
-        int id_kriteria PK
-        string kode_kriteria
-        string nama_kriteria
-        float bobot
-        string jenis_kriteria
-    }
-
-    ALTERNATIF ||--o{ DETAIL_PENILAIAN : "memiliki nilai"
-    ALTERNATIF ||--o{ HASIL_AKHIR : "mendapatkan ranking"
-    ALTERNATIF {
-        int id_alternatif PK
-        string kode_alternatif
-        string nama_calon
-        string asal_institusi
-        date tanggal_daftar
-    }
-
-    DETAIL_PENILAIAN {
-        int id_detail PK
-        int id_alternatif FK
-        int id_kriteria FK
-        float nilai_input
-    }
-
-    HASIL_AKHIR {
-        int id_hasil PK
-        int id_alternatif FK
-        float nilai_preferensi
-        int peringkat
-        date tanggal_hitung
-    }
-```
-
----
-
-### 4.6 Class Diagram (UML)
-Menampilkan struktur kelas perangkat lunak, atribut, method, dan keterhubungannya di BAB III.
-
-* **Kode PlantUML Baku:**
-```plantuml
-@startuml
-skinparam monochrome true
-skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
-
-class Alternatif {
-  - id: int
-  - kode: string
-  - nama: string
-  + simpan(): boolean
-  + update(): boolean
-  + hapus(): boolean
+```json
+{
+  "title": "Flowchart Metode Komputasi",
+  "diagramType": "flowchart",
+  "layout": "dagre",
+  "direction": "TB",
+  "nodes": [
+    { "id": "n1", "label": "Mulai", "shape": "terminator" },
+    { "id": "n2", "label": "Input Data Kriteria & Bobot", "shape": "io" },
+    { "id": "n3", "label": "Normalisasi Bobot", "shape": "process" },
+    { "id": "n4", "label": "Data Valid?", "shape": "decision" },
+    { "id": "n5", "label": "Tampilkan Laporan Peringkat", "shape": "io" },
+    { "id": "n6", "label": "Selesai", "shape": "terminator" }
+  ],
+  "edges": [
+    { "source": "n1", "target": "n2" },
+    { "source": "n2", "target": "n4" },
+    { "source": "n4", "target": "n2", "label": "Tidak" },
+    { "source": "n4", "target": "n3", "label": "Ya" },
+    { "source": "n3", "target": "n5" },
+    { "source": "n5", "target": "n6" }
+  ]
 }
-
-class Kriteria {
-  - id: int
-  - kode: string
-  - nama: string
-  - bobot: double
-  - jenis: string
-  + getBobotNormalisasi(): double
-}
-
-class SpkCalculator {
-  - alternatifList: List<Alternatif>
-  - kriteriaList: List<Kriteria>
-  + hitungVektorS(): double[]
-  + hitungVektorV(): double[]
-  + urutkanRanking(): List<HasilRanking>
-}
-
-class HasilRanking {
-  - alternatifId: int
-  - skorAkhir: double
-  - peringkat: int
-  + cetakLaporan(): void
-}
-
-SpkCalculator "1" o-- "*" Alternatif
-SpkCalculator "1" o-- "*" Kriteria
-SpkCalculator ..> HasilRanking : generates
-@enduml
 ```
 
 ---
 
-### 4.7 Arsitektur Sistem (Layered Architecture)
-Menunjukkan arsitektur perangkat lunak dari sisi antarmuka, routing, server logika, hingga database.
+## 5. ATURAN PROPORSI CETAK & QUALITY CONTROL
 
-* **Kode Mermaid Baku:**
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryTextColor': '#000000', 'primaryBorderColor': '#000000', 'lineColor': '#000000'}}}%%
-flowchart TD
-    subgraph ClientLayer ["1. Presentation Layer (Client)"]
-        UI["Web Browser / Antarmuka Pengguna (HTML5 / Bootstrap / JS)"]
-    end
-
-    subgraph AppLayer ["2. Application & Controller Layer"]
-        Route["Routing Engine (Web Router)"]
-        Ctrl["Controller Logika Bisnis & Validasi"]
-        Engine["Algoritma SPK (Calculation Module)"]
-    end
-
-    subgraph DataLayer ["3. Data Access & Persistence Layer"]
-        ORM["Data Access Object / ORM (Query Builder)"]
-        DB[(Basis Data Relasional MySQL)]
-    end
-
-    UI <-->|"HTTP Request / JSON Response"| Route
-    Route --> Ctrl
-    Ctrl <--> Engine
-    Ctrl <--> ORM
-    ORM <-->|"SQL Query / Resultset"| DB
-
-    style ClientLayer stroke:#000,fill:#fff,stroke-dasharray: 5 5;
-    style AppLayer stroke:#000,fill:#fff,stroke-dasharray: 5 5;
-    style DataLayer stroke:#000,fill:#fff,stroke-dasharray: 5 5;
-    style UI stroke:#000,fill:#fff;
-    style Route stroke:#000,fill:#fff;
-    style Ctrl stroke:#000,fill:#fff;
-    style Engine stroke:#000,fill:#fff;
-    style ORM stroke:#000,fill:#fff;
-    style DB stroke:#000,fill:#fff;
-```
-
----
-
-## 5. ATURAN ANTI-CACAT SINTAKS (*ZERO-DEFECT SYNTAX RULES*)
-
-Agar diagram tidak mengalami error saat di-*compile* atau rusak saat diekspor, patuhi 7 aturan ketat berikut:
-
-1. **Wajib Menggunakan Tanda Petik pada Label Khusus**:
-   - *Salah:* `A(Proses (Normalisasi)) --> B` (Error karena kurung di dalam kurung).
-   - *Benar:* `A["Proses (Normalisasi)"] --> B` (Aman dari benturan sintaks).
-2. **Hindari Garis Menyilang (*Line Crossing Prevention*)**:
-   - Gunakan arah `TD` (Top-to-Bottom) untuk diagram alir sekuensial dan `LR` (Left-to-Right) untuk Use Case.
-   - Jangan membuat tautan balik yang membelah diagram jika bisa menggunakan simpul konektor (*Connector node*).
-3. **Pemisahan Teks Panjang Menggunakan Baris Baru**:
-   - Batasi panjang teks dalam satu kotak simpul maksimal 4-5 kata per baris. Gunakan `\n` atau `<br/>` untuk memecah baris.
-4. **Semantik Aktor & Boundary yang Valid**:
-   - Aktor manusia tidak boleh diletakkan di dalam kotak sistem (*System Boundary*).
-5. **Kardinalitas Basis Data yang Logis**:
-   - Dilarang membuat relasi `Many-to-Many` (`M:N`) langsung tanpa tabel perantara (*junction table*) pada rancangan fisik ERD.
-6. **Proporsi Skala Cetak (Print Dimensions)**:
-   - Lebar maksimum diagram saat ditempelkan ke Microsoft Word adalah **14 cm** (agar tidak melanggar margin kiri 4 cm dan kanan 3 cm kertas A4).
-   - Tinggi diagram tidak boleh melebihi **20 cm** agar tidak memicu pemotongan halaman secara liar.
-7. **Resolusi Ekspor**:
-   - Format wajib: **Vektor SVG** (pilihan utama) atau **PNG monokrom minimum 300 DPI**.
-
----
-
-## 6. PENAMAAN BERKAS & LOKASI PENYIMPANAN
-Seluruh diagram yang dihasilkan wajib disimpan pada folder:  
-`ASSETS/DIAGRAM/`
-
-Format penamaan berkas:
-- Flowchart Algoritma : `diagram_3_1_flowchart_algoritma.[puml/mmd/svg/png]`
-- Use Case Diagram    : `diagram_3_2_use_case.[puml/mmd/svg/png]`
-- Activity Diagram    : `diagram_3_3_activity_penilaian.[puml/mmd/svg/png]`
-- Sequence Diagram    : `diagram_3_4_sequence_kalkulasi.[puml/mmd/svg/png]`
-- Class Diagram       : `diagram_3_5_class_diagram.[puml/mmd/svg/png]`
-- Entity Relationship : `diagram_3_6_erd.[puml/mmd/svg/png]`
-- Arsitektur Sistem   : `diagram_3_7_arsitektur_sistem.[puml/mmd/svg/png]`
-
----
-
-## 7. QUALITY CONTROL CHECKLIST SEBELUM DIAGRAM MASUK NASKAH
-
-Sebelum diagram dimasukkan ke dalam draf naskah skripsi, agent wajib memverifikasi:
-- [ ] **Sintaks Valid**: Tidak ada pesan error parser pada editor Mermaid/PlantUML.
-- [ ] **Warna Monokrom Murni**: Latar putih (#FFFFFF), garis hitam solid (#000000), tanpa bayangan (*no shadows*).
-- [ ] **Kesesuaian Teks**: Setiap entitas, tabel, field, dan aktor memiliki kesamaan nama 100% dengan teks di [CONTEXT_SKRIPSI.txt](CONTEXT_SKRIPSI.txt).
-- [ ] **Nomor & Caption**: Memiliki caption resmi di bawah gambar (Contoh: *Gambar 3.1 Flowchart Metode Weighted Product*).
-- [ ] **Paragraf Penjelas**: Terdapat minimal satu paragraf narasi analitis di dalam teks skripsi yang membahas diagram tersebut.
+1. **Proporsi Dimensi Gambar pada Kertas A4 (Smart Image Sizing)**:
+   - **Diagram Landscape (lebar ≥ tinggi)**: Lebar maksimal **13.5 cm**, tinggi maksimal **11.0 cm**.
+   - **Diagram Portrait (tinggi > lebar)**: Tinggi maksimal **12.0 cm** agar tidak meluber ke halaman berikutnya.
+   - **Anti-Orphan Caption**: Setiap gambar memiliki atribut `keep_with_next = True` di Word.
+   - **Format Caption Baku**: Di **bawah tengah** gambar dengan format **Gambar X.X** (Bold) diikuti spasi ganda dan Judul Gambar (Reguler), spasi 1.0.
+2. **Checklist QC Diagram Sebelum Masuk Naskah**:
+   - [ ] Format output utama adalah vektor **`.svg`** yang dirender otomatis dari `.flow.json`, `.dot`, atau `.d2`.
+   - [ ] Bentuk visual sesuai galeri acuan di `ASSETS/DIAGRAM/STANDARD_EXAMPLES/`.
+   - [ ] Latar belakang putih murni (`#FFFFFF`), garis dan teks hitam (`#000000`), tanpa warna dekoratif atau bayangan.
+   - [ ] Tidak ada label teks yang terpotong atau garis saling menabrak secara tidak terbaca.
+   - [ ] Seluruh nama aktor, entitas, atribut, dan proses sinkron dengan `CONTEXT_SKRIPSI.txt`.
+   - [ ] Dilengkapi narasi paragraf akademik pengantar dan penjelas di naskah skripsi (spasi 1.5).

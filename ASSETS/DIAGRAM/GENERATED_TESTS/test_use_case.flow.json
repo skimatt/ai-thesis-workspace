@@ -1,0 +1,128 @@
+{
+  "title": "Use Case Diagram - Sistem ATM Bank",
+  "diagramType": "usecase",
+  "layout": "elk",
+  "direction": "LR",
+  "nodeSpacing": 28,
+  "layerSpacing": 95,
+  "groups": [
+    {
+      "id": "sys_boundary",
+      "label": "«subsystem»\nSistem ATM Bank",
+      "direction": "TB",
+      "nodeSpacing": 20,
+      "layerSpacing": 24
+    }
+  ],
+  "nodes": [
+    {
+      "id": "act_l_0",
+      "label": "Nasabah",
+      "shape": "actor"
+    },
+    {
+      "id": "act_l_1",
+      "label": "Teknisi ATM",
+      "shape": "actor"
+    },
+    {
+      "id": "uc_0",
+      "label": "Cek Saldo",
+      "shape": "usecase",
+      "group": "sys_boundary"
+    },
+    {
+      "id": "uc_1",
+      "label": "Setor Tunai",
+      "shape": "usecase",
+      "group": "sys_boundary"
+    },
+    {
+      "id": "uc_2",
+      "label": "Tarik Tunai",
+      "shape": "usecase",
+      "group": "sys_boundary"
+    },
+    {
+      "id": "uc_3",
+      "label": "Transfer Dana",
+      "shape": "usecase",
+      "group": "sys_boundary"
+    },
+    {
+      "id": "uc_4",
+      "label": "Perawatan Sistem",
+      "shape": "usecase",
+      "group": "sys_boundary"
+    },
+    {
+      "id": "uc_5",
+      "label": "Perbaikan Teknis",
+      "shape": "usecase",
+      "group": "sys_boundary"
+    },
+    {
+      "id": "act_r_0",
+      "label": "Pihak Bank",
+      "shape": "actor"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_0",
+      "source": "act_l_0",
+      "target": "uc_0",
+      "style": "solid",
+      "arrow": "none"
+    },
+    {
+      "id": "e_1",
+      "source": "act_l_0",
+      "target": "uc_1",
+      "style": "solid",
+      "arrow": "none"
+    },
+    {
+      "id": "e_2",
+      "source": "act_l_0",
+      "target": "uc_2",
+      "style": "solid",
+      "arrow": "none"
+    },
+    {
+      "id": "e_3",
+      "source": "act_l_0",
+      "target": "uc_3",
+      "style": "solid",
+      "arrow": "none"
+    },
+    {
+      "id": "e_4",
+      "source": "act_l_1",
+      "target": "uc_4",
+      "style": "solid",
+      "arrow": "none"
+    },
+    {
+      "id": "e_5",
+      "source": "act_l_1",
+      "target": "uc_5",
+      "style": "solid",
+      "arrow": "none"
+    },
+    {
+      "id": "e_6",
+      "source": "uc_0",
+      "target": "act_r_0",
+      "style": "solid",
+      "arrow": "none"
+    },
+    {
+      "id": "e_7",
+      "source": "uc_3",
+      "target": "act_r_0",
+      "style": "solid",
+      "arrow": "none"
+    }
+  ]
+}

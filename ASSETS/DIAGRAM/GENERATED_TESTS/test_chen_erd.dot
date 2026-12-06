@@ -1,0 +1,45 @@
+graph ChenERD {
+  graph [bgcolor="#FFFFFF", fontname="Times New Roman", pad="0.3", ranksep="0.55", nodesep="0.4", splines=true, overlap=false];
+  node [fontname="Times New Roman", fontsize=11, color="#000000", fillcolor="#FFFFFF", style="filled", penwidth=1.4];
+  edge [fontname="Times New Roman", fontsize=10, color="#000000", penwidth=1.2];
+
+  // Entitas (Kotak Persegi Panjang)
+  "E_mahasiswa" [label="mahasiswa", shape=box, penwidth=1.6, margin="0.18,0.10"];
+  "E_dosen" [label="dosen", shape=box, penwidth=1.6, margin="0.18,0.10"];
+  "E_mata_kuliah" [label="mata_kuliah", shape=box, penwidth=1.6, margin="0.18,0.10"];
+  "E_ruang" [label="ruang", shape=box, penwidth=1.6, margin="0.18,0.10"];
+
+  // Atribut (Elips, Primary Key bergaris bawah)
+  "A_mahasiswa_0" [label=<<u><b>*nim</b></u>>, shape=ellipse, penwidth=1.6];
+  "E_mahasiswa" -- "A_mahasiswa_0";
+  "A_mahasiswa_1" [label="nama_mhs", shape=ellipse, penwidth=1.1];
+  "E_mahasiswa" -- "A_mahasiswa_1";
+  "A_mahasiswa_2" [label="alamat", shape=ellipse, penwidth=1.1];
+  "E_mahasiswa" -- "A_mahasiswa_2";
+  "A_dosen_0" [label=<<u><b>*nip</b></u>>, shape=ellipse, penwidth=1.6];
+  "E_dosen" -- "A_dosen_0";
+  "A_dosen_1" [label="nama_dosen", shape=ellipse, penwidth=1.1];
+  "E_dosen" -- "A_dosen_1";
+  "A_mata_kuliah_0" [label=<<u><b>*kode_mk</b></u>>, shape=ellipse, penwidth=1.6];
+  "E_mata_kuliah" -- "A_mata_kuliah_0";
+  "A_mata_kuliah_1" [label="nama_mk", shape=ellipse, penwidth=1.1];
+  "E_mata_kuliah" -- "A_mata_kuliah_1";
+  "A_ruang_0" [label=<<u><b>*kode_ruang</b></u>>, shape=ellipse, penwidth=1.6];
+  "E_ruang" -- "A_ruang_0";
+  "A_ruang_1" [label="kapasitas", shape=ellipse, penwidth=1.1];
+  "E_ruang" -- "A_ruang_1";
+
+  // Relasi (Belah Ketupat / Diamond) & Kardinalitas
+  "R_0" [label="membimbing", shape=diamond, penwidth=1.5, margin="0.12,0.08"];
+  "E_dosen" -- "R_0" [label=" 1 "];
+  "R_0" -- "E_mahasiswa" [label=" N "];
+  "R_1" [label="mengambil", shape=diamond, penwidth=1.5, margin="0.12,0.08"];
+  "E_mahasiswa" -- "R_1" [label=" M "];
+  "R_1" -- "E_mata_kuliah" [label=" N "];
+  "R_2" [label="mengajar", shape=diamond, penwidth=1.5, margin="0.12,0.08"];
+  "E_dosen" -- "R_2" [label=" 1 "];
+  "R_2" -- "E_mata_kuliah" [label=" N "];
+  "R_3" [label="digunakan", shape=diamond, penwidth=1.5, margin="0.12,0.08"];
+  "E_ruang" -- "R_3" [label=" 1 "];
+  "R_3" -- "E_mata_kuliah" [label=" 1 "];
+}

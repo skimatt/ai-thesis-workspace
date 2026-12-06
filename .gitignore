@@ -19,8 +19,12 @@ ehthumbs_vista.db
 .DS_Store
 [Dd]esktop.ini
 
-# Temporary cache in AI_program (kecuali .gitkeep)
+# Temporary cache & snapshots in AI_program (kecuali .gitkeep)
 AI_program/temp/*
 !AI_program/temp/.gitkeep
 AI_program/logs/*
 !AI_program/logs/.gitkeep
+AI_program/working/.snapshots/
+
+# Node diagram engine dependencies
+AI_program/diagram_engine/node_modules/

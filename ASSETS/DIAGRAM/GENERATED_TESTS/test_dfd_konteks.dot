@@ -1,0 +1,17 @@
+digraph DFDKonteks {
+  graph [rankdir=LR, bgcolor="#FFFFFF", fontname="Times New Roman", pad="0.3", ranksep="1.2", nodesep="0.6", splines=true];
+  node [fontname="Times New Roman", fontsize=11, color="#000000", fillcolor="#FFFFFF", style="filled"];
+  edge [fontname="Times New Roman", fontsize=10, color="#000000", penwidth=1.2, arrowsize=0.8];
+
+  PROSES [label="SI Penjualan\nMapleway Healthy\n& Snack", shape=circle, penwidth=2.0, width=1.8, fixedsize=false, margin="0.15,0.15"];
+
+  ENT_0 [label="MANAJER", shape=box, penwidth=1.6, margin="0.22,0.12"];
+  ENT_0 -> PROSES [label=" Data Produk "];
+  ENT_0 -> PROSES [label=" Data Admin "];
+  ENT_1 [label="MARKETING", shape=box, penwidth=1.6, margin="0.22,0.12"];
+  PROSES -> ENT_1 [label=" Info Konfirmasi "];
+  ENT_1 -> PROSES [label=" Data Komentar "];
+  ENT_2 [label="PEMBELI", shape=box, penwidth=1.6, margin="0.22,0.12"];
+  ENT_2 -> PROSES [label=" Data Pembelian "];
+  PROSES -> ENT_2 [label=" Validasi Pendaftaran "];
+}

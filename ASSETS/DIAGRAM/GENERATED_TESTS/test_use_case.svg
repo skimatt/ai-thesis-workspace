@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 663 538" width="663" height="538">
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-solid-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="-16" y="-16" width="663" height="538" fill="#FFFFFF"/>
+  <g class="layer-groups">
+<g class="group" data-id="sys_boundary">
+<rect x="214.0" y="12.0" width="212.4" height="482.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+<text text-anchor="start" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="12" font-weight="bold" fill="#000000"><tspan x="226.0" y="29.5">«subsystem»</tspan><tspan x="226.0" y="44.5">Sistem ATM Bank</tspan></text>
+</g>
+  </g>
+  <g class="layer-edges">
+<g class="edge" data-id="e_0">
+<path d="M 109.4 390.0 L 209.0 445.0 L 242.7 445.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+</g>
+<g class="edge" data-id="e_1">
+<path d="M 109.4 359.0 L 209.0 305.0 L 238.0 305.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+</g>
+<g class="edge" data-id="e_2">
+<path d="M 109.4 344.0 L 209.0 235.0 L 238.0 235.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+</g>
+<g class="edge" data-id="e_3">
+<path d="M 109.4 375.0 L 242.7 375.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+</g>
+<g class="edge" data-id="e_4">
+<path d="M 109.4 139.0 L 209.0 95.0 L 238.0 95.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+</g>
+<g class="edge" data-id="e_5">
+<path d="M 109.4 165.0 L 238.0 165.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+</g>
+<g class="edge" data-id="e_6">
+<path d="M 397.7 445.0 L 528.2 445.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+</g>
+<g class="edge" data-id="e_7">
+<path d="M 397.7 375.0 L 431.4 375.0 L 528.2 419.0" fill="none" stroke="#000000" stroke-width="1.35"/>
+</g>
+  </g>
+  <g class="layer-nodes">
+<g class="node node-actor" data-id="act_l_0">
+<circle cx="67.4" cy="342.0" r="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+<line x1="67.4" y1="352.0" x2="67.4" y2="372.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="51.4" y1="360.0" x2="83.4" y2="360.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="67.4" y1="372.0" x2="54.4" y2="390.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="67.4" y1="372.0" x2="80.4" y2="390.0" stroke="#000000" stroke-width="1.6"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="bold" fill="#000000"><tspan x="67.4" y="403.0">Nasabah</tspan></text>
+</g>
+<g class="node node-actor" data-id="act_l_1">
+<circle cx="60.7" cy="127.0" r="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+<line x1="60.7" y1="137.0" x2="60.7" y2="157.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="44.7" y1="145.0" x2="76.7" y2="145.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="60.7" y1="157.0" x2="47.7" y2="175.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="60.7" y1="157.0" x2="73.7" y2="175.0" stroke="#000000" stroke-width="1.6"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="bold" fill="#000000"><tspan x="60.7" y="188.0">Teknisi ATM</tspan></text>
+</g>
+<g class="node node-actor" data-id="act_r_0">
+<circle cx="573.2" cy="407.0" r="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+<line x1="573.2" y1="417.0" x2="573.2" y2="437.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="557.2" y1="425.0" x2="589.2" y2="425.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="573.2" y1="437.0" x2="560.2" y2="455.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="573.2" y1="437.0" x2="586.2" y2="455.0" stroke="#000000" stroke-width="1.6"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="bold" fill="#000000"><tspan x="573.2" y="468.0">Pihak Bank</tspan></text>
+</g>
+<g class="node node-usecase" data-id="uc_0">
+<ellipse cx="320.2" cy="445.0" rx="77.5" ry="25.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="320.2" y="445.0">Cek Saldo</tspan></text>
+</g>
+<g class="node node-usecase" data-id="uc_1">
+<ellipse cx="315.5" cy="305.0" rx="77.5" ry="25.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="315.5" y="305.0">Setor Tunai</tspan></text>
+</g>
+<g class="node node-usecase" data-id="uc_2">
+<ellipse cx="315.5" cy="235.0" rx="77.5" ry="25.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="315.5" y="235.0">Tarik Tunai</tspan></text>
+</g>
+<g class="node node-usecase" data-id="uc_3">
+<ellipse cx="320.2" cy="375.0" rx="77.5" ry="25.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="320.2" y="375.0">Transfer Dana</tspan></text>
+</g>
+<g class="node node-usecase" data-id="uc_4">
+<ellipse cx="320.2" cy="95.0" rx="82.2" ry="25.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="320.2" y="95.0">Perawatan Sistem</tspan></text>
+</g>
+<g class="node node-usecase" data-id="uc_5">
+<ellipse cx="320.2" cy="165.0" rx="82.2" ry="25.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', Times, serif" font-size="11.5" font-weight="normal" fill="#000000"><tspan x="320.2" y="165.0">Perbaikan Teknis</tspan></text>
+</g>
+  </g>
+</svg>
